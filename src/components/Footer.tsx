@@ -160,14 +160,6 @@ export function Footer() {
             >
               80G &amp; Refund Policy
             </button>
-            <a
-              href="/chandana-seva-trust-website.zip"
-              download="chandana-seva-trust-website.zip"
-              data-live-export-only="true"
-              className="hover:text-white text-[#D6B56D] underline underline-offset-4 transition-colors"
-            >
-              Download HTML &amp; Source (.zip)
-            </a>
           </div>
 
           <p className="text-center sm:text-right text-sm text-[#FAF8F1]/78">
