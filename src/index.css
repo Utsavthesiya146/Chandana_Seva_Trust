@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #FAF8F3;
+  --color-surface: #FFFFFF;
+  --color-surface-sage: #EFF5EC;
+  --color-surface-warm: #F6F1E7;
+  --color-ink: #0E1E14;
+  --color-ink-muted: #45564A;
+  --color-forest: #14532D;
+  --color-forest-deep: #071E11;
+  --color-leaf: #4C9A2A;
+  --color-saffron: #EA580C;
+  --color-saffron-hover: #C2410C;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #EA580C;
+    outline-offset: 2px;
+  }
+}
+
+.bg-botanical-grain {
+  background-image:
+    radial-gradient(rgba(20, 83, 45, 0.065) 1px, transparent 1px),
+    radial-gradient(rgba(234, 88, 12, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.bg-theme-alabaster {
+  background-color: #FAF8F3;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(76, 154, 42, 0.08) 0px, transparent 44%),
+    radial-gradient(at 10% 88%, rgba(234, 88, 12, 0.06) 0px, transparent 46%);
+}
+
+.bg-theme-sage {
+  background-color: #EFF5EC;
+  background-image:
+    radial-gradient(at 14% 16%, rgba(20, 83, 45, 0.08) 0px, transparent 48%),
+    radial-gradient(at 90% 82%, rgba(76, 154, 42, 0.09) 0px, transparent 46%);
+}
+
+.bg-theme-forest {
+  background: radial-gradient(circle at 85% 15%, rgba(76, 154, 42, 0.22), transparent 45%),
+              radial-gradient(circle at 12% 88%, rgba(234, 88, 12, 0.14), transparent 42%),
+              linear-gradient(155deg, #092615 0%, #0D351E 52%, #071D10 100%);
+}
+
+.bg-theme-sand {
+  background-color: #F6F1E7;
+  background-image:
+    radial-gradient(at 12% 18%, rgba(234, 88, 12, 0.085) 0px, transparent 46%),
+    radial-gradient(at 88% 82%, rgba(20, 83, 45, 0.085) 0px, transparent 48%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
