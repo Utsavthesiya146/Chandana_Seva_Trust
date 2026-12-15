@@ -5,16 +5,14 @@
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-forest: #123D32;
-  --color-forest-deep: #0B261F;
-  --color-emerald: #176B50;
-  --color-ivory: #FAF8F2;
-  --color-cream: #F2EDE2;
-  --color-gold: #C6A15B;
-  --color-gold-light: #DFC07C;
-  --color-gold-deep: #8C6A2B;
-  --color-charcoal: #202722;
-  --color-charcoal-muted: #4E5952;
+  --color-forest: #092F25;
+  --color-emerald: #145B43;
+  --color-dark-green: #061E19;
+  --color-gold: #D6B56D;
+  --color-gold-bright: #E4C98A;
+  --color-gold-deep: #8A6B29;
+  --color-ivory: #FAF8F1;
+  --color-cream: #F0EBDD;
   --color-pure-white: #FFFFFF;
 }
 
@@ -27,7 +25,7 @@
 
   body {
     background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    color: var(--color-forest);
     overflow-x: hidden;
   }
 
@@ -37,46 +35,30 @@
   }
 
   :focus-visible {
-    outline: 2px solid #C6A15B;
-    outline-offset: 2px;
+    outline: 2px solid #D6B56D;
+    outline-offset: 3px;
   }
 }
 
-.bg-editorial-grain {
-  background-image:
-    radial-gradient(rgba(18, 61, 50, 0.055) 1px, transparent 1px),
-    radial-gradient(rgba(198, 161, 91, 0.08) 1px, transparent 1px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-}
-
-.bg-theme-ivory {
-  background-color: #FAF8F2;
-  background-image:
-    radial-gradient(at 88% 10%, rgba(23, 107, 80, 0.065) 0px, transparent 46%),
-    radial-gradient(at 8% 88%, rgba(198, 161, 91, 0.09) 0px, transparent 48%);
-}
-
-.bg-theme-cream {
-  background-color: #F2EDE2;
-  background-image:
-    radial-gradient(at 12% 15%, rgba(18, 61, 50, 0.06) 0px, transparent 48%),
-    radial-gradient(at 92% 85%, rgba(198, 161, 91, 0.1) 0px, transparent 46%);
-}
-
-.bg-theme-forest {
+.bg-luxury-dark {
   background:
-    radial-gradient(circle at 86% 14%, rgba(23, 107, 80, 0.35), transparent 46%),
-    radial-gradient(circle at 12% 88%, rgba(198, 161, 91, 0.14), transparent 42%),
-    linear-gradient(155deg, #0D2E25 0%, #123D32 52%, #0A231C 100%);
+    radial-gradient(circle at 82% 18%, rgba(20, 91, 67, 0.34), transparent 46%),
+    radial-gradient(circle at 14% 85%, rgba(214, 181, 109, 0.11), transparent 42%),
+    linear-gradient(160deg, #061E19 0%, #092F25 54%, #051814 100%);
 }
 
-.card-editorial {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(18, 61, 50, 0.11);
-  box-shadow:
-    0 18px 42px -24px rgba(18, 61, 50, 0.22),
-    0 2px 8px -2px rgba(18, 61, 50, 0.05);
+.bg-luxury-ivory {
+  background-color: #FAF8F1;
+  background-image:
+    radial-gradient(at 90% 8%, rgba(20, 91, 67, 0.045) 0px, transparent 48%),
+    radial-gradient(at 8% 92%, rgba(214, 181, 109, 0.08) 0px, transparent 48%);
+}
+
+.bg-luxury-cream {
+  background-color: #F0EBDD;
+  background-image:
+    radial-gradient(at 10% 14%, rgba(9, 47, 37, 0.045) 0px, transparent 50%),
+    radial-gradient(at 92% 84%, rgba(214, 181, 109, 0.09) 0px, transparent 48%);
 }
 
 .btn-shimmer {
@@ -88,19 +70,19 @@
   content: "";
   position: absolute;
   inset: 0;
-  transform: translateX(-110%);
+  transform: translateX(-115%);
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.28) 50%,
     transparent 80%
   );
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .btn-shimmer:hover::after {
-  transform: translateX(110%);
+  transform: translateX(115%);
 }
 
 @media (prefers-reduced-motion: reduce) {

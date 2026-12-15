@@ -14,9 +14,9 @@ export function FloatingContact() {
         title={`Call ${TRUST_INFO.phoneDisplay}`}
         whileHover={{ scale: 1.08, y: -2 }}
         whileTap={{ scale: 0.96 }}
-        className="w-12 h-12 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-white shadow-[0_12px_28px_-8px_rgba(18,61,50,0.6)] border border-[#C6A15B]/55 flex items-center justify-center transition-colors"
+        className="w-12 h-12 rounded-full bg-[#092F25] hover:bg-[#061E19] text-white shadow-[0_14px_30px_-10px_rgba(6,30,25,0.65)] ring-1 ring-[#D6B56D]/45 flex items-center justify-center transition-colors"
       >
-        <Phone className="w-5 h-5 text-[#DFC07C]" />
+        <Phone className="w-5 h-5 text-[#D6B56D]" />
       </motion.a>
       <motion.a
         href={TRUST_INFO.whatsappUrl}
@@ -26,7 +26,7 @@ export function FloatingContact() {
         title="WhatsApp Chandana Seva Trust"
         whileHover={{ scale: 1.08, y: -2 }}
         whileTap={{ scale: 0.96 }}
-        className="w-12 h-12 rounded-full bg-[#176B50] hover:bg-[#12553F] text-white shadow-[0_12px_28px_-8px_rgba(23,107,80,0.6)] border border-[#FAF8F2]/30 flex items-center justify-center transition-colors"
+        className="w-12 h-12 rounded-full bg-[#145B43] hover:bg-[#092F25] text-white shadow-[0_14px_30px_-10px_rgba(20,91,67,0.65)] ring-1 ring-white/25 flex items-center justify-center transition-colors"
       >
         <MessageCircle className="w-5 h-5" />
       </motion.a>
