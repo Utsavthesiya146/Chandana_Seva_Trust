@@ -25,12 +25,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3.5 mb-4">
-              <div className="bg-[#FAF8F1] rounded-xl p-1.5 inline-flex items-center justify-center shadow-sm">
+              <div className="bg-white rounded-xl px-2.5 py-1.5 inline-flex items-center justify-center shadow-sm shrink-0">
                 <img
                   src={TRUST_INFO.logo}
                   alt="Chandana Seva Trust logo"
                   referrerPolicy="no-referrer"
-                  className="h-9 w-auto object-contain"
+                  className="h-10 w-auto object-contain"
                 />
               </div>
               <div>

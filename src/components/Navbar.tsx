@@ -63,14 +63,14 @@ export function Navbar({ activeSection }: NavbarProps) {
           className={`flex items-center whitespace-nowrap shrink-0 focus-visible:rounded-full transition-all duration-300 ${
             scrolled
               ? 'py-1'
-              : 'bg-[#FAF8F1]/96 px-3 py-1 rounded-full shadow-sm'
+              : 'bg-white/96 px-3.5 py-1.5 rounded-full shadow-sm'
           }`}
         >
           <img
             src={TRUST_INFO.logo}
             alt="Chandana Seva Trust"
             referrerPolicy="no-referrer"
-            className="h-9 sm:h-10 w-auto object-contain"
+            className="h-9 sm:h-11 w-auto object-contain"
           />
         </a>
 
