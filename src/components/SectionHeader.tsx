@@ -21,25 +21,25 @@ export function SectionHeader({
 
   return (
     <div
-      className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14 ${className}`}
+      className={`flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 ${className}`}
     >
-      <div className="max-w-3xl min-w-0">
-        <div className="flex items-center gap-3 mb-3.5">
+      <div className="max-w-2xl min-w-0">
+        <div className="flex items-center gap-2.5 mb-3">
           <span
             aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-[#D94F1E] shrink-0"
+            className="w-2 h-2 rounded-full bg-[#D9531E] shrink-0"
           />
           <p
-            className={`text-xs uppercase tracking-[0.2em] font-semibold ${
-              isDark ? 'text-[#F7F4EE]/72' : 'text-[#1B4D3E]'
+            className={`text-xs uppercase tracking-[0.18em] font-semibold ${
+              isDark ? 'text-[#FAF7F0]/75' : 'text-[#1F6E52]'
             }`}
           >
             {eyebrow}
           </p>
         </div>
         <h2
-          className={`font-display text-[2rem] sm:text-[2.65rem] lg:text-[3.1rem] font-bold leading-[1.06] tracking-[-0.025em] ${
-            isDark ? 'text-[#F7F4EE]' : 'text-[#111312]'
+          className={`font-display text-3xl sm:text-[2.35rem] lg:text-[2.7rem] font-semibold leading-[1.12] tracking-[-0.02em] ${
+            isDark ? 'text-white' : 'text-[#141A17]'
           }`}
         >
           {title}
@@ -48,8 +48,8 @@ export function SectionHeader({
 
       {description && (
         <p
-          className={`text-sm sm:text-base leading-[1.7] max-w-md lg:pb-1 ${
-            isDark ? 'text-[#F7F4EE]/74' : 'text-[#525754]'
+          className={`text-sm sm:text-base leading-[1.68] max-w-md lg:pb-0.5 ${
+            isDark ? 'text-[#FAF7F0]/76' : 'text-[#4E5853]'
           }`}
         >
           {description}

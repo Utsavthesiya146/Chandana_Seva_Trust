@@ -20,8 +20,18 @@ const NAV_LINKS = [
 
 export function Navbar({ activeSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -46,81 +56,104 @@ export function Navbar({ activeSection }: NavbarProps) {
         <motion.div
           aria-hidden="true"
           style={{ scaleX: scrollYProgress }}
-          className="fixed top-0 inset-x-0 z-50 h-[2.5px] origin-left bg-[#D94F1E] pointer-events-none"
+          className="fixed top-0 inset-x-0 z-50 h-[2.5px] origin-left bg-[#D9531E] pointer-events-none"
         />
       )}
 
-      <header className="fixed top-3 sm:top-5 inset-x-0 z-40 pointer-events-none">
-        <div className="site-container flex items-center justify-between gap-4">
-          <a
-            href="#home"
-            aria-label={`${TRUST_INFO.name} Home`}
-            onClick={(e) => handleLinkClick(e, 'home')}
-            className="pointer-events-auto inline-flex items-center rounded-full bg-white/92 backdrop-blur-xl border border-[#111312]/10 px-3 sm:px-4 py-1.5 shadow-[0_12px_32px_-12px_rgba(17,19,18,0.28)] hover:bg-white transition-all duration-200 shrink-0"
+      <header className="fixed top-3 sm:top-4 inset-x-0 z-40 pointer-events-none">
+        <div className="site-container">
+          <div
+            className={`pointer-events-auto rounded-full px-3.5 sm:px-5 h-16 sm:h-[4.25rem] flex items-center justify-between gap-4 sm:gap-6 transition-all duration-300 ${
+              scrolled
+                ? 'bg-[#FAF7F0]/90 backdrop-blur-2xl border border-[#141A17]/10 shadow-[0_18px_44px_-18px_rgba(13,31,24,0.22),inset_0_1px_0_rgba(255,255,255,0.85)]'
+                : 'bg-[#0D1F18]/72 backdrop-blur-2xl border border-white/14 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.52),inset_0_1px_0_rgba(255,255,255,0.14)]'
+            }`}
           >
-            <img
-              src={TRUST_INFO.logo}
-              alt="Chandana Seva Trust"
-              referrerPolicy="no-referrer"
-              className="h-8 sm:h-9 w-auto object-contain"
-            />
-          </a>
-
-          <nav
-            aria-label="Primary Navigation"
-            className="pointer-events-auto hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#111312]/86 backdrop-blur-2xl border border-white/14 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.14)]"
-          >
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.id;
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link.id)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-4 py-2 text-[13.5px] font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 z-10 ${
-                    isActive
-                      ? 'text-[#111312] font-semibold'
-                      : 'text-[#F7F4EE]/82 hover:text-white'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-dock-pill"
-                      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                      aria-hidden="true"
-                      className="absolute inset-0 rounded-full bg-[#F7F4EE] shadow-xs -z-10"
-                    />
-                  )}
-                  {link.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          <div className="pointer-events-auto flex items-center gap-2.5 shrink-0">
-            <div className="hidden sm:inline-block">
-              <Magnetic strength={0.16}>
-                <a
-                  href="#donate"
-                  className="btn-sheen group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D94F1E] hover:bg-[#B63E14] text-white text-[13.5px] font-semibold shadow-[0_14px_30px_-10px_rgba(217,79,30,0.65)] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 min-h-[42px]"
-                >
-                  <span>Support a Drive</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-              </Magnetic>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-navigation-drawer"
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#111312]/90 backdrop-blur-xl border border-white/15 text-white shadow-lg hover:bg-[#111312] transition-colors"
+            <a
+              href="#home"
+              aria-label={`${TRUST_INFO.name} Home`}
+              onClick={(e) => handleLinkClick(e, 'home')}
+              className={`flex items-center whitespace-nowrap shrink-0 focus-visible:rounded-full transition-all duration-300 ${
+                scrolled ? 'px-1 py-0.5' : 'bg-white/95 px-3 py-1 rounded-full shadow-xs'
+              }`}
             >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
+              <img
+                src={TRUST_INFO.logo}
+                alt="Chandana Seva Trust"
+                referrerPolicy="no-referrer"
+                className="h-8 sm:h-9 w-auto object-contain"
+              />
+            </a>
+
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden lg:flex items-center gap-6 xl:gap-7 text-[14px] font-medium"
+            >
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`group relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                      scrolled
+                        ? isActive
+                          ? 'text-[#141A17] font-semibold'
+                          : 'text-[#4E5853] hover:text-[#141A17]'
+                        : isActive
+                          ? 'text-white font-semibold'
+                          : 'text-[#FAF7F0]/80 hover:text-white'
+                    }`}
+                  >
+                    {link.label}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="navbar-active-indicator"
+                        transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#D9531E]"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#D9531E]/75 scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <div className="hidden sm:inline-block">
+                <Magnetic strength={0.14}>
+                  <a
+                    href="#donate"
+                    className="btn-sheen group inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#D9531E] hover:bg-[#B84214] text-white text-sm font-semibold shadow-[0_12px_26px_-10px_rgba(217,83,30,0.6)] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 min-h-[40px]"
+                  >
+                    <span>Support a Drive</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                </Magnetic>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation-drawer"
+                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${
+                  scrolled
+                    ? 'border-[#141A17]/15 bg-white text-[#141A17] hover:bg-[#F1ECE1]'
+                    : 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+                }`}
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -129,11 +162,11 @@ export function Navbar({ activeSection }: NavbarProps) {
         {mobileOpen && (
           <motion.div
             id="mobile-navigation-drawer"
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 z-50 lg:hidden bg-[#111312]/96 backdrop-blur-2xl text-[#F7F4EE] flex flex-col justify-between p-6 sm:p-8"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
+            className="fixed inset-0 z-50 lg:hidden bg-[#0D1F18]/96 backdrop-blur-2xl text-[#FAF7F0] flex flex-col justify-between p-6 sm:p-8"
           >
             <div className="flex items-center justify-between">
               <a
@@ -158,26 +191,26 @@ export function Navbar({ activeSection }: NavbarProps) {
               </button>
             </div>
 
-            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2 my-auto py-8">
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2 my-auto py-6">
               {NAV_LINKS.map((link, idx) => {
                 const isActive = activeSection === link.id;
                 return (
                   <motion.a
                     key={link.id}
                     href={link.href}
-                    initial={{ opacity: 0, x: -14 }}
+                    initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.3, delay: idx * 0.04, ease: EDITORIAL_EASE }}
+                    transition={{ duration: 0.28, delay: idx * 0.04, ease: EDITORIAL_EASE }}
                     onClick={(e) => handleLinkClick(e, link.id)}
                     className={`py-3 px-4 rounded-2xl font-display text-2xl sm:text-3xl font-semibold flex items-center justify-between transition-colors ${
                       isActive
-                        ? 'bg-white/10 text-[#D94F1E]'
-                        : 'text-[#F7F4EE]/90 hover:text-white hover:bg-white/5'
+                        ? 'bg-white/10 text-[#D9531E]'
+                        : 'text-[#FAF7F0]/90 hover:text-white hover:bg-white/5'
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive && (
-                      <span className="font-sans text-xs uppercase tracking-widest text-[#F7F4EE]/75">
+                      <span className="font-sans text-xs uppercase tracking-widest text-[#FAF7F0]/75">
                         Current
                       </span>
                     )}
@@ -189,7 +222,7 @@ export function Navbar({ activeSection }: NavbarProps) {
             <a
               href="#donate"
               onClick={() => setMobileOpen(false)}
-              className="btn-sheen w-full py-4 rounded-full text-center text-base font-bold text-white bg-[#D94F1E] hover:bg-[#B63E14] shadow-lg transition-colors"
+              className="btn-sheen w-full py-4 rounded-full text-center text-base font-bold text-white bg-[#D9531E] hover:bg-[#B84214] shadow-lg transition-colors"
             >
               Support a Drive · UPI / 80G
             </a>

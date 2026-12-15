@@ -11,7 +11,7 @@ export function AboutFounder() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden section-pad border-b border-[#111312]/10 bg-[#F7F4EE]"
+      className="relative overflow-hidden section-pad border-b border-[#141A17]/10 bg-[#FAF7F0]"
     >
       <div className="site-container">
         <Reveal>
@@ -20,11 +20,11 @@ export function AboutFounder() {
             title="Rooted in Chikkamagaluru, built on direct community accountability."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-5 min-w-0 flex flex-col">
-              <Tilt3DCard maxTilt={4} glowColor="rgba(217, 79, 30, 0.14)" className="h-full">
-                <div className="group h-full rounded-3xl overflow-hidden bg-[#111312] shadow-[0_28px_60px_-24px_rgba(17,19,18,0.32)] flex flex-col">
-                  <div className="relative flex-1 min-h-[340px] sm:min-h-[390px] bg-[#EDE7DC] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-5 min-w-0">
+              <Tilt3DCard maxTilt={4} glowColor="rgba(217, 83, 30, 0.14)">
+                <div className="group rounded-3xl overflow-hidden bg-[#0D1F18] border border-[#141A17]/10 shadow-[0_24px_56px_-22px_rgba(13,31,24,0.28)]">
+                  <div className="relative aspect-[4/5] bg-[#F1ECE1] overflow-hidden">
                     {!founderImgFailed ? (
                       <img
                         src={TRUST_INFO.founderPhoto}
@@ -34,23 +34,23 @@ export function AboutFounder() {
                         className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center p-8 text-center font-display text-2xl text-[#111312]">
+                      <div className="w-full h-full flex items-center justify-center p-8 text-center font-display text-2xl text-[#141A17]">
                         {TRUST_INFO.founderName}
                       </div>
                     )}
                   </div>
 
-                  <div className="p-6 sm:p-7 bg-[#111312] text-[#F7F4EE] border-t border-white/10">
+                  <div className="p-6 sm:p-7 bg-[#0D1F18] text-white border-t border-white/10">
                     <div className="flex items-center gap-2.5">
-                      <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D94F1E]" />
-                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#F7F4EE]/72 font-semibold">
+                      <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D9531E]" />
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#FAF7F0]/72 font-semibold">
                         Founder &amp; Initiative Lead
                       </p>
                     </div>
-                    <h3 className="font-display text-2xl sm:text-[1.7rem] font-bold text-white mt-1.5">
+                    <h3 className="font-display text-2xl font-semibold text-white mt-1.5">
                       {TRUST_INFO.founderName}
                     </h3>
-                    <p className="text-sm text-[#F7F4EE]/75 mt-0.5">
+                    <p className="text-sm text-[#FAF7F0]/75 mt-0.5">
                       {TRUST_INFO.founderRole} · {TRUST_INFO.name}
                     </p>
                   </div>
@@ -58,11 +58,11 @@ export function AboutFounder() {
               </Tilt3DCard>
             </div>
 
-            <div className="lg:col-span-7 min-w-0 flex flex-col justify-between gap-7">
-              <div className="space-y-5 text-base sm:text-[1.0625rem] text-[#111312]/82 leading-[1.8]">
+            <div className="lg:col-span-7 min-w-0 flex flex-col gap-6 lg:gap-7">
+              <div className="space-y-4 text-[15.5px] sm:text-base text-[#141A17]/84 leading-[1.78]">
                 <p>
                   Chandana Seva Trust began with a straightforward conviction shared by{' '}
-                  <strong className="text-[#111312] font-semibold">
+                  <strong className="text-[#141A17] font-semibold">
                     {TRUST_INFO.founderName}
                   </strong>{' '}
                   and fellow community members in Chikkamagaluru: meaningful social work happens
@@ -77,47 +77,55 @@ export function AboutFounder() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 pt-2">
-                <div className="pt-5 border-t-2 border-[#1B4D3E] flex flex-col">
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <Compass aria-hidden="true" className="w-4 h-4 text-[#1B4D3E] shrink-0" />
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#111312]">
-                      Our Vision
-                    </h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+                <Tilt3DCard maxTilt={3.5} glowColor="rgba(31, 110, 82, 0.14)" className="h-full">
+                  <div className="h-full p-6 rounded-2xl bg-white border border-[#141A17]/10 shadow-[0_14px_32px_-20px_rgba(13,31,24,0.14)] flex flex-col">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="w-9 h-9 rounded-xl bg-[#F1ECE1] text-[#1F6E52] flex items-center justify-center shrink-0">
+                        <Compass aria-hidden="true" className="w-4 h-4" />
+                      </span>
+                      <h3 className="font-display text-xl font-semibold text-[#141A17]">
+                        Our Vision
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#4E5853] leading-relaxed">
+                      A supportive rural community where no child misses school for lack of a warm
+                      sweater, uniform, or notebook, and every vulnerable family has reliable care.
+                    </p>
                   </div>
-                  <p className="text-sm sm:text-[15px] text-[#525754] leading-[1.72]">
-                    A supportive rural community where no child misses school for lack of a warm
-                    sweater, uniform, or notebook, and every vulnerable family has reliable care.
-                  </p>
-                </div>
+                </Tilt3DCard>
 
-                <div className="pt-5 border-t-2 border-[#D94F1E] flex flex-col">
-                  <div className="flex items-center gap-2.5 mb-3">
-                    <Target aria-hidden="true" className="w-4 h-4 text-[#D94F1E] shrink-0" />
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#111312]">
-                      Our Mission
-                    </h3>
+                <Tilt3DCard maxTilt={3.5} glowColor="rgba(217, 83, 30, 0.14)" className="h-full">
+                  <div className="h-full p-6 rounded-2xl bg-white border border-[#141A17]/10 shadow-[0_14px_32px_-20px_rgba(13,31,24,0.14)] flex flex-col">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span className="w-9 h-9 rounded-xl bg-[#F1ECE1] text-[#D9531E] flex items-center justify-center shrink-0">
+                        <Target aria-hidden="true" className="w-4 h-4" />
+                      </span>
+                      <h3 className="font-display text-xl font-semibold text-[#141A17]">
+                        Our Mission
+                      </h3>
+                    </div>
+                    <p className="text-sm text-[#4E5853] leading-relaxed">
+                      Deliver measurable, transparent grassroots aid across Chikkamagaluru through
+                      verified school partnerships, eco-awareness, and accountable donor stewardship.
+                    </p>
                   </div>
-                  <p className="text-sm sm:text-[15px] text-[#525754] leading-[1.72]">
-                    Deliver measurable, transparent grassroots aid across Chikkamagaluru through
-                    verified school partnerships, eco-awareness, and accountable donor stewardship.
-                  </p>
-                </div>
+                </Tilt3DCard>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-5 p-6 sm:p-8 rounded-3xl bg-moss-stage text-white shadow-[0_24px_54px_-22px_rgba(16,50,39,0.5)]">
+              <div className="flex flex-wrap items-center justify-between gap-5 p-6 sm:p-7 rounded-2xl bg-botanical-dark text-white shadow-[0_20px_48px_-20px_rgba(13,31,24,0.45)]">
                 <div className="max-w-md min-w-0">
-                  <p className="font-display text-xl sm:text-2xl font-bold text-white">
+                  <p className="font-display text-lg sm:text-xl font-semibold text-white">
                     Join an upcoming school distribution drive
                   </p>
-                  <p className="text-sm text-[#F7F4EE]/80 mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#FAF7F0]/78 mt-1 leading-relaxed">
                     Volunteer with our team or sponsor supplies for rural students directly.
                   </p>
                 </div>
-                <Magnetic strength={0.16}>
+                <Magnetic strength={0.14}>
                   <a
                     href="#contact"
-                    className="btn-sheen group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#D94F1E] hover:bg-[#B63E14] text-white text-sm font-semibold shadow-md active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 min-h-[46px]"
+                    className="btn-sheen group inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#D9531E] hover:bg-[#B84214] text-white text-sm font-semibold active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 min-h-[44px]"
                   >
                     <span>Volunteer With Us</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

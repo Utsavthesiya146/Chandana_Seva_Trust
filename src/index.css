@@ -1,33 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-obsidian: #111312;
-  --color-stone: #F7F4EE;
-  --color-linen: #EDE7DC;
-  --color-vermilion: #D94F1E;
-  --color-vermilion-dark: #B63E14;
-  --color-moss: #1B4D3E;
-  --color-moss-deep: #103227;
-  --color-ochre: #C9963B;
-  --color-ink-muted: #525754;
+  --color-obsidian: #0D1F18;
+  --color-obsidian-surface: #142E24;
+  --color-alabaster: #FAF7F0;
+  --color-sandstone: #F1ECE1;
+  --color-saffron: #D9531E;
+  --color-saffron-hover: #B84214;
+  --color-emerald: #1F6E52;
+  --color-ink: #141A17;
+  --color-ink-muted: #4E5853;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5.5rem;
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--color-stone);
-    color: var(--color-obsidian);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
     overflow-x: clip;
   }
 
@@ -36,19 +35,15 @@
     text-wrap: balance;
   }
 
-  .font-editorial {
-    font-family: var(--font-serif);
-  }
-
   :focus-visible {
-    outline: 2px solid #D94F1E;
+    outline: 2px solid #D9531E;
     outline-offset: 2px;
   }
 }
 
 .site-container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
@@ -62,44 +57,30 @@
   }
 }
 
-@media (min-width: 1280px) {
-  .site-container {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-
 .section-pad {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
   .section-pad {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
   }
 }
 
 @media (min-width: 1280px) {
   .section-pad {
-    padding-top: 7rem;
-    padding-bottom: 7rem;
+    padding-top: 5.75rem;
+    padding-bottom: 5.75rem;
   }
 }
 
-.bg-obsidian-stage {
+.bg-botanical-dark {
   background:
-    radial-gradient(circle at 82% 18%, rgba(217, 79, 30, 0.16), transparent 44%),
-    radial-gradient(circle at 14% 84%, rgba(27, 77, 62, 0.36), transparent 48%),
-    linear-gradient(165deg, #0D0F0E 0%, #141816 54%, #0B0D0C 100%);
-}
-
-.bg-moss-stage {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(201, 150, 59, 0.15), transparent 46%),
-    radial-gradient(circle at 12% 85%, rgba(217, 79, 30, 0.12), transparent 45%),
-    linear-gradient(155deg, #103227 0%, #1B4D3E 56%, #0D2920 100%);
+    radial-gradient(circle at 86% 14%, rgba(217, 83, 30, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 86%, rgba(31, 110, 82, 0.34), transparent 48%),
+    linear-gradient(160deg, #091611 0%, #0D1F18 55%, #08140F 100%);
 }
 
 .btn-sheen {
@@ -115,7 +96,7 @@
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0.25) 50%,
     transparent 80%
   );
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
