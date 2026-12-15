@@ -2,7 +2,7 @@ import { useState, FormEvent } from 'react';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { TRUST_INFO } from '../data/trustData';
 import { validateContactInput } from '../utils/validation';
-import { Magnetic, Reveal } from './Reveal';
+import { Reveal } from './Reveal';
 
 interface ContactSectionProps {
   csrfToken: string;
@@ -86,25 +86,25 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
   };
 
   const inputClass =
-    'w-full px-4 py-3.5 rounded-xl border border-[#092F25]/12 bg-[#FAF8F1] text-sm text-[#092F25] placeholder:text-[#092F25]/45 focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all';
+    'w-full px-3.5 py-2.5 rounded-xl border border-[#092F25]/15 bg-[#FAF8F1] text-sm text-[#092F25] placeholder:text-[#092F25]/45 focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all';
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-18 sm:py-24 lg:py-28 bg-luxury-cream"
+      className="relative overflow-hidden section-pad bg-luxury-cream"
     >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="site-container">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-[2rem] bg-luxury-dark text-white p-7 sm:p-10 shadow-[0_28px_64px_-24px_rgba(6,30,25,0.6)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-luxury-dark text-white p-6 sm:p-8 shadow-[0_22px_50px_-24px_rgba(6,30,25,0.55)]">
               <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <span aria-hidden="true" className="h-px w-8 bg-[#D6B56D]" />
-                  <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#D6B56D]">
+                <div className="flex items-center gap-3 mb-3.5">
+                  <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#D6B56D] shrink-0" />
+                  <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#D6B56D]">
                     Connect With Us
                   </p>
                 </div>
-                <h2 className="font-display text-3xl sm:text-[2.45rem] font-semibold text-white leading-[1.12] tracking-[-0.02em] mb-4">
+                <h2 className="font-display text-3xl sm:text-[2.25rem] font-semibold text-white leading-[1.15] tracking-tight mb-4">
                   Join a distribution drive or reach our Trust team.
                 </h2>
                 <p className="text-sm sm:text-base text-[#FAF8F1]/80 leading-relaxed mb-8">
@@ -114,12 +114,12 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
               </div>
 
               <div className="space-y-4 pt-6 border-t border-white/12">
-                <div className="flex items-start gap-4 pb-4 border-b border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-white/8 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5 pb-4 border-b border-white/10">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                     <Phone className="w-4 h-4 text-[#D6B56D]" />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-white/60 font-semibold">
+                    <p className="text-xs uppercase tracking-wider text-white/65 font-semibold">
                       Phone Helpline
                     </p>
                     <a
@@ -131,12 +131,12 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4 pb-4 border-b border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-white/8 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5 pb-4 border-b border-white/10">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                     <MessageCircle className="w-4 h-4 text-[#86EFAC]" />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-white/60 font-semibold">
+                    <p className="text-xs uppercase tracking-wider text-white/65 font-semibold">
                       WhatsApp Support
                     </p>
                     <a
@@ -150,12 +150,12 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-white/8 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
                     <Mail className="w-4 h-4 text-[#D6B56D]" />
                   </div>
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-white/60 font-semibold">
+                    <p className="text-xs uppercase tracking-wider text-white/65 font-semibold">
                       Official Email
                     </p>
                     <a
@@ -169,22 +169,22 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-white rounded-[2rem] shadow-[0_24px_56px_-26px_rgba(6,30,25,0.2)] p-7 sm:p-10 flex flex-col justify-between">
+            <div className="lg:col-span-7 bg-white rounded-2xl border border-[#092F25]/10 shadow-[0_20px_48px_-24px_rgba(6,30,25,0.18)] p-6 sm:p-8 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-2xl sm:text-[1.9rem] font-semibold text-[#092F25] mb-1.5">
+                <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold text-[#092F25] mb-1.5">
                   Send a Message or Volunteer Inquiry
                 </h3>
-                <p className="text-sm text-[#092F25]/70 mb-7">
+                <p className="text-sm text-[#092F25]/72 mb-6">
                   Fields marked * are required. Our team responds within 24 hours.
                 </p>
 
                 {status && (
                   <div
                     role="status"
-                    className={`mb-6 p-4 rounded-2xl text-sm ${
+                    className={`mb-6 p-4 rounded-xl border text-sm ${
                       status.type === 'success'
-                        ? 'bg-[#145B43]/10 text-[#092F25]'
-                        : 'bg-red-50 text-red-800'
+                        ? 'bg-[#145B43]/10 border-[#145B43]/30 text-[#092F25]'
+                        : 'bg-red-50 border-red-200 text-red-800'
                     }`}
                   >
                     <p className="font-semibold">{status.message}</p>
@@ -295,17 +295,13 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   {errors.message && <p className="text-xs text-red-700 mt-1">{errors.message}</p>}
                 </div>
 
-                <div className="pt-2">
-                  <Magnetic strength={0.16}>
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="btn-shimmer inline-flex items-center justify-center px-8 py-4 rounded-full bg-[#092F25] hover:bg-[#145B43] disabled:opacity-60 text-white text-sm font-semibold shadow-[0_14px_30px_-12px_rgba(6,30,25,0.5)] transition-all min-h-[48px]"
-                    >
-                      {submitting ? 'Sending Inquiry...' : 'Send Inquiry'}
-                    </button>
-                  </Magnetic>
-                </div>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#092F25] hover:bg-[#145B43] disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all min-h-[46px]"
+                >
+                  {submitting ? 'Sending Inquiry...' : 'Send Inquiry'}
+                </button>
               </form>
             </div>
           </div>

@@ -20,15 +20,11 @@ export function Footer() {
   }, [activePolicy]);
 
   return (
-    <footer className="relative bg-[#061E19] text-[#FAF8F1] pt-16 pb-9">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D6B56D]/45 to-transparent"
-      />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+    <footer className="relative bg-[#061E19] text-[#FAF8F1] pt-14 pb-24 sm:pb-9 border-t border-white/10">
+      <div className="site-container">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3.5 mb-5">
+            <div className="flex items-center gap-3.5 mb-4">
               <div className="bg-[#FAF8F1] rounded-xl p-1.5 inline-flex items-center justify-center shadow-sm">
                 <img
                   src={TRUST_INFO.logo}
@@ -50,24 +46,24 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#D6B56D] font-semibold mb-4">
+            <h3 className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-4">
               Quick Navigation
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#home" className="text-[#FAF8F1]/78 hover:text-[#D6B56D] transition-colors">
+                <a href="#home" className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-[#FAF8F1]/78 hover:text-[#D6B56D] transition-colors">
+                <a href="#about" className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors">
                   About Us
                 </a>
               </li>
               <li>
                 <a
                   href="#services"
-                  className="text-[#FAF8F1]/78 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
                 >
                   Services
                 </a>
@@ -75,7 +71,7 @@ export function Footer() {
               <li>
                 <a
                   href="#gallery"
-                  className="text-[#FAF8F1]/78 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
                 >
                   Gallery
                 </a>
@@ -83,7 +79,7 @@ export function Footer() {
               <li>
                 <a
                   href="#donate"
-                  className="text-[#FAF8F1]/78 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
                 >
                   UPI &amp; 80G Support
                 </a>
@@ -91,7 +87,7 @@ export function Footer() {
               <li>
                 <a
                   href="#contact"
-                  className="text-[#FAF8F1]/78 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
                 >
                   Contact Us
                 </a>
@@ -100,10 +96,10 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="text-xs uppercase tracking-[0.2em] text-[#D6B56D] font-semibold mb-4">
+            <h3 className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-4">
               Contact Information
             </h3>
-            <div className="space-y-3 text-sm text-[#FAF8F1]/80">
+            <div className="space-y-2.5 text-sm text-[#FAF8F1]/80">
               <p>
                 Phone:{' '}
                 <a
@@ -137,8 +133,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF8F1]/72">
-          <div className="flex flex-wrap items-center justify-center gap-5">
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF8F1]/72">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
             <button
               type="button"
               onClick={() => setActivePolicy(LEGAL_POLICIES.privacy)}
@@ -195,15 +191,15 @@ export function Footer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-md flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setActivePolicy(null)}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-              className="bg-white text-[#092F25] rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden"
+              transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+              className="bg-white text-[#092F25] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-6 py-4 border-b border-[#F0EBDD]">
