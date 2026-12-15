@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutFounder } from './components/AboutFounder';
@@ -63,21 +64,23 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#0E1E14]">
-      <Navbar activeSection={activeSection} />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#FAF8F2] text-[#202722]">
+        <Navbar activeSection={activeSection} />
 
-      <main className="flex-1">
-        <Hero />
-        <AboutFounder />
-        <ProgramsSection />
-        <GallerySection />
-        <DonateSection csrfToken={csrfToken} onRefreshCsrf={refreshCsrfToken} />
-        <TestimonialsFaq />
-        <ContactSection csrfToken={csrfToken} onRefreshCsrf={refreshCsrfToken} />
-      </main>
+        <main className="flex-1">
+          <Hero />
+          <AboutFounder />
+          <ProgramsSection />
+          <GallerySection />
+          <DonateSection csrfToken={csrfToken} onRefreshCsrf={refreshCsrfToken} />
+          <TestimonialsFaq />
+          <ContactSection csrfToken={csrfToken} onRefreshCsrf={refreshCsrfToken} />
+        </main>
 
-      <Footer />
-      <FloatingContact />
-    </div>
+        <Footer />
+        <FloatingContact />
+      </div>
+    </MotionConfig>
   );
 }
