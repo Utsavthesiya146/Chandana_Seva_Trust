@@ -20,13 +20,14 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-ivory);
     color: var(--color-forest);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
@@ -57,37 +58,63 @@
 }
 
 .section-pad {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: 4.25rem;
+  padding-bottom: 4.25rem;
 }
 
 @media (min-width: 640px) {
   .section-pad {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
+    padding-top: 5.25rem;
+    padding-bottom: 5.25rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-pad {
-    padding-top: 5.5rem;
-    padding-bottom: 5.5rem;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
   }
 }
 
 .bg-luxury-dark {
   background:
-    radial-gradient(circle at 85% 15%, rgba(20, 91, 67, 0.34), transparent 46%),
-    radial-gradient(circle at 12% 88%, rgba(214, 181, 109, 0.1), transparent 44%),
-    linear-gradient(160deg, #061E19 0%, #092F25 56%, #051814 100%);
+    radial-gradient(circle at 84% 16%, rgba(20, 91, 67, 0.42), transparent 46%),
+    radial-gradient(circle at 12% 84%, rgba(214, 181, 109, 0.14), transparent 42%),
+    linear-gradient(160deg, #061E19 0%, #092F25 54%, #041511 100%);
 }
 
 .bg-luxury-ivory {
   background-color: #FAF8F1;
+  background-image:
+    radial-gradient(at 88% 12%, rgba(20, 91, 67, 0.05) 0px, transparent 48%),
+    radial-gradient(at 10% 88%, rgba(214, 181, 109, 0.08) 0px, transparent 48%);
 }
 
 .bg-luxury-cream {
   background-color: #F0EBDD;
+  background-image:
+    radial-gradient(at 12% 16%, rgba(9, 47, 37, 0.05) 0px, transparent 50%),
+    radial-gradient(at 90% 84%, rgba(214, 181, 109, 0.1) 0px, transparent 48%);
+}
+
+.glass-surface-light {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(9, 47, 37, 0.1);
+  box-shadow:
+    0 22px 48px -24px rgba(6, 30, 25, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-surface-dark {
+  background: rgba(9, 47, 37, 0.54);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 24px 54px -22px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 .btn-shimmer {
@@ -103,7 +130,7 @@
   background: linear-gradient(
     110deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.28) 50%,
     transparent 80%
   );
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);

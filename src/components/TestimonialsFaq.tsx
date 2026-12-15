@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, Quote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FAQS, TESTIMONIALS } from '../data/trustData';
+import { Tilt3DCard } from './Motion3D';
 import { EDITORIAL_EASE, Reveal, StaggerCard, StaggerGrid } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
@@ -22,20 +23,22 @@ export function TestimonialsFaq() {
 
           <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {TESTIMONIALS.map((item) => (
-              <StaggerCard key={item.id} className="h-full">
-                <figure className="h-full p-6 sm:p-7 rounded-2xl bg-white/[0.05] border border-white/12 flex flex-col justify-between">
-                  <div>
-                    <Quote aria-hidden="true" className="w-6 h-6 text-[#D6B56D] mb-4" />
-                    <blockquote className="text-sm sm:text-[15px] text-[#FAF8F1]/90 leading-relaxed">
-                      &ldquo;{item.quote}&rdquo;
-                    </blockquote>
-                  </div>
-                  <figcaption className="mt-6 pt-4 border-t border-white/10">
-                    <p className="font-display text-base font-bold text-white">{item.author}</p>
-                    <p className="text-xs text-[#FAF8F1]/70 mt-0.5">{item.role}</p>
-                    <p className="text-xs text-[#D6B56D] font-medium mt-1">{item.context}</p>
-                  </figcaption>
-                </figure>
+              <StaggerCard key={item.id} className="h-full min-w-0">
+                <Tilt3DCard maxTilt={4.5} glowColor="rgba(214, 181, 109, 0.18)" className="h-full">
+                  <figure className="glass-surface-dark h-full p-6 sm:p-7 rounded-2xl hover:border-[#D6B56D]/40 transition-colors duration-300 flex flex-col justify-between">
+                    <div>
+                      <Quote aria-hidden="true" className="w-6 h-6 text-[#D6B56D] mb-4" />
+                      <blockquote className="text-sm sm:text-[15px] text-[#FAF8F1]/90 leading-relaxed">
+                        &ldquo;{item.quote}&rdquo;
+                      </blockquote>
+                    </div>
+                    <figcaption className="mt-6 pt-4 border-t border-white/10">
+                      <p className="font-display text-base font-bold text-white">{item.author}</p>
+                      <p className="text-xs text-[#FAF8F1]/70 mt-0.5">{item.role}</p>
+                      <p className="text-xs text-[#D6B56D] font-medium mt-1">{item.context}</p>
+                    </figcaption>
+                  </figure>
+                </Tilt3DCard>
               </StaggerCard>
             ))}
           </StaggerGrid>
@@ -46,7 +49,7 @@ export function TestimonialsFaq() {
         <div className="site-container">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-4 min-w-0">
                 <div className="flex items-center gap-3 mb-3">
                   <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#D6B56D] shrink-0" />
                   <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#8A6B29]">
@@ -62,7 +65,7 @@ export function TestimonialsFaq() {
                 </p>
               </div>
 
-              <div className="lg:col-span-8 bg-white rounded-2xl border border-[#092F25]/10 shadow-[0_14px_34px_-22px_rgba(6,30,25,0.16)] divide-y divide-[#F0EBDD] px-6 sm:px-8">
+              <div className="lg:col-span-8 min-w-0 glass-surface-light rounded-2xl divide-y divide-[#F0EBDD] px-6 sm:px-8">
                 {FAQS.map((faq) => {
                   const isOpen = openFaqId === faq.id;
                   return (

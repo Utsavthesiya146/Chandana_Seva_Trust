@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Play, Maximize2, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { GALLERY_ITEMS, GalleryItem } from '../data/trustData';
+import { Tilt3DCard } from './Motion3D';
 import { EDITORIAL_EASE, Reveal, StaggerCard, StaggerGrid } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
@@ -41,7 +42,7 @@ export function GallerySection() {
               <div
                 role="tablist"
                 aria-label="Filter field media"
-                className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F0EBDD] rounded-2xl sm:rounded-full"
+                className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#F0EBDD]/85 backdrop-blur-md border border-[#092F25]/10 rounded-2xl sm:rounded-full"
               >
                 {(
                   [
@@ -58,16 +59,15 @@ export function GallerySection() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setFilter(tab.id)}
-                      className={`relative px-3 sm:px-4 py-2 text-[11.5px] sm:text-sm font-semibold rounded-xl sm:rounded-full transition-colors whitespace-nowrap shrink-0 min-h-[38px] z-10 ${
-                        active ? 'text-white' : 'text-[#092F25]/72 hover:text-[#092F25]'
-                      }`}
+                      className={`relative px-4 py-2 text-xs sm:text-sm font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 min-h-[38px] z-10 ${active ? 'text-white' : 'text-[#092F25]/72 hover:text-[#092F25]'
+                        }`}
                     >
                       {active && (
                         <motion.span
                           layoutId="gallery-filter-pill"
-                          transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+                          transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-xl sm:rounded-full bg-[#092F25] shadow-xs -z-10"
+                          className="absolute inset-0 rounded-full bg-[#092F25] shadow-xs -z-10"
                         />
                       )}
                       {tab.label}
@@ -82,52 +82,59 @@ export function GallerySection() {
         {filter !== 'video' && (
           <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             {photoItems.map((item) => (
-              <StaggerCard key={item.id} className="h-full">
-                <article className="group h-full rounded-2xl overflow-hidden border border-[#092F25]/10 bg-white shadow-[0_14px_32px_-20px_rgba(6,30,25,0.16)] hover:shadow-[0_22px_44px_-18px_rgba(6,30,25,0.22)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
-                  <div className="relative aspect-[4/3] w-full bg-[#F0EBDD] overflow-hidden shrink-0">
-                    {!failedImages[item.id] ? (
-                      <img
-                        src={item.src}
-                        alt={item.title}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [item.id]: true }))
-                        }
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              <StaggerCard key={item.id} className="h-full min-w-0">
+                <Tilt3DCard maxTilt={4.5} glowColor="rgba(214, 181, 109, 0.16)" className="h-full">
+                  <article className="glass-surface-light group h-full rounded-2xl overflow-hidden hover:border-[#D6B56D]/50 transition-all duration-300 flex flex-col">
+                    <div className="relative aspect-[4/3] w-full bg-[#F0EBDD] overflow-hidden shrink-0">
+                      {!failedImages[item.id] ? (
+                        <img
+                          src={item.src}
+                          alt={item.title}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [item.id]: true }))
+                          }
+                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center p-6 text-center text-sm text-[#092F25]/70">
+                          {item.title}
+                        </div>
+                      )}
+
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#061E19]/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
                       />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center p-6 text-center text-sm text-[#092F25]/70">
-                        {item.title}
-                      </div>
-                    )}
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedItem(item)}
-                      aria-label={`Inspect ${item.title} in full view`}
-                      className="absolute top-3.5 right-3.5 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#061E19]/75 hover:bg-[#092F25] text-white backdrop-blur-sm transition-colors"
-                    >
-                      <Maximize2 className="w-4 h-4 text-[#D6B56D]" />
-                    </button>
-                  </div>
-
-                  <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <p className="text-xs font-semibold text-[#145B43] mb-1.5">
-                        <span>{item.location}</span>
-                        <span aria-hidden="true" className="text-[#D6B56D]"> · </span>
-                        <span className="text-[#8A6B29]">{item.date}</span>
-                      </p>
-                      <h3 className="font-display text-lg sm:text-xl font-semibold text-[#092F25] leading-snug group-hover:text-[#145B43] transition-colors">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-[#092F25]/74 mt-2 leading-relaxed">
-                        {item.caption}
-                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedItem(item)}
+                        aria-label={`Inspect ${item.title} in full view`}
+                        className="absolute top-3.5 right-3.5 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#061E19]/70 hover:bg-[#092F25] border border-white/20 text-white backdrop-blur-md transition-all duration-200 hover:scale-105"
+                      >
+                        <Maximize2 className="w-4 h-4 text-[#D6B56D]" />
+                      </button>
                     </div>
-                  </div>
-                </article>
+
+                    <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-white/85">
+                      <div>
+                        <p className="text-xs font-semibold text-[#145B43] mb-1.5">
+                          <span>{item.location}</span>
+                          <span aria-hidden="true" className="text-[#D6B56D]"> · </span>
+                          <span className="text-[#8A6B29]">{item.date}</span>
+                        </p>
+                        <h3 className="font-display text-lg sm:text-xl font-semibold text-[#092F25] leading-snug group-hover:text-[#145B43] transition-colors">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-[#092F25]/74 mt-2 leading-relaxed">
+                          {item.caption}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Tilt3DCard>
               </StaggerCard>
             ))}
           </StaggerGrid>
@@ -135,7 +142,7 @@ export function GallerySection() {
 
         {filter !== 'photo' && (
           <div className={filter === 'all' ? 'mt-12 sm:mt-14' : ''}>
-            <div className="rounded-2xl sm:rounded-3xl bg-luxury-dark text-white p-6 sm:p-8 lg:p-10 shadow-[0_24px_56px_-24px_rgba(6,30,25,0.45)]">
+            <div className="rounded-2xl sm:rounded-3xl bg-luxury-dark text-white p-6 sm:p-8 lg:p-10 border border-white/10 shadow-[0_26px_60px_-24px_rgba(6,30,25,0.5)]">
               {filter === 'all' && (
                 <div className="flex items-center gap-3 mb-6">
                   <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#D6B56D]" />
@@ -146,8 +153,8 @@ export function GallerySection() {
               )}
               <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch">
                 {videoItems.map((item) => (
-                  <StaggerCard key={item.id} className="h-full">
-                    <article className="h-full flex flex-col justify-between rounded-2xl overflow-hidden bg-white/[0.04] border border-white/12">
+                  <StaggerCard key={item.id} className="h-full min-w-0">
+                    <article className="glass-surface-dark h-full flex flex-col justify-between rounded-2xl overflow-hidden">
                       <div className="relative aspect-video bg-[#061E19] overflow-hidden shrink-0">
                         <video
                           src={item.src}
@@ -163,7 +170,7 @@ export function GallerySection() {
                           type="button"
                           onClick={() => setSelectedItem(item)}
                           aria-label={`Open ${item.title} in theater view`}
-                          className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#061E19]/85 hover:bg-[#092F25] text-white text-xs font-semibold backdrop-blur-sm transition-colors"
+                          className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#061E19]/80 hover:bg-[#092F25] border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-colors"
                         >
                           <Play className="w-3.5 h-3.5 text-[#D6B56D]" />
                           <span>Expand</span>
@@ -202,7 +209,7 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setSelectedItem(null)}
           >
             <motion.div
@@ -210,7 +217,7 @@ export function GallerySection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-              className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full bg-white/95 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/30 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#F0EBDD]">

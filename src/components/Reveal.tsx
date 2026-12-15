@@ -14,7 +14,7 @@ export function Reveal({
   children,
   className = '',
   delayMs = 0,
-  yOffset = 18,
+  yOffset = 22,
 }: RevealProps) {
   return (
     <motion.div
@@ -22,7 +22,7 @@ export function Reveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.55,
+        duration: 0.65,
         delay: delayMs / 1000,
         ease: EDITORIAL_EASE,
       }}
@@ -73,12 +73,12 @@ export function StaggerCard({ children, className = '' }: StaggerCardProps) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 24 },
         visible: {
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.55,
+            duration: 0.6,
             ease: EDITORIAL_EASE,
           },
         },

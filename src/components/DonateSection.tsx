@@ -3,6 +3,7 @@ import { Building2, Check, Copy, Maximize2, QrCode, ShieldCheck, X } from 'lucid
 import { AnimatePresence, motion } from 'motion/react';
 import { TRUST_INFO } from '../data/trustData';
 import { buildUpiDeepLink, validateReceiptInput } from '../utils/validation';
+import { Magnetic, Tilt3DCard } from './Motion3D';
 import { EDITORIAL_EASE, Reveal } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
@@ -135,7 +136,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 rounded-xl border border-[#092F25]/15 bg-[#FAF8F1] text-sm text-[#092F25] placeholder:text-[#092F25]/45 focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all';
+    'w-full px-3.5 py-2.5 rounded-xl border border-[#092F25]/15 bg-[#FAF8F1]/85 text-sm text-[#092F25] placeholder:text-[#092F25]/45 focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all';
 
   return (
     <section
@@ -161,102 +162,111 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
 
         <Reveal delayMs={60}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            <div className="lg:col-span-6 rounded-2xl bg-luxury-dark text-white shadow-[0_22px_50px_-24px_rgba(6,30,25,0.5)] p-6 sm:p-8 flex flex-col justify-between gap-6">
-              <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/12">
-                <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold">
-                    Official Verified QR
-                  </p>
-                  <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mt-0.5">
-                    Scan &amp; Pay Securely
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setQrModalOpen(true)}
-                  aria-label="Enlarge UPI QR code"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
-                >
-                  <Maximize2 className="w-3.5 h-3.5 text-[#D6B56D]" />
-                  <span>Zoom QR</span>
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                <div className="sm:col-span-6 flex justify-center">
-                  <div className="w-full max-w-[230px] rounded-2xl overflow-hidden bg-white p-2.5 shadow-lg">
-                    {!qrImgFailed ? (
-                      <img
-                        src={TRUST_INFO.bank.qrStandeeImage}
-                        alt="Verified ICICI Bank UPI QR code for M/S. Chandana Seva Trust"
-                        referrerPolicy="no-referrer"
-                        onError={() => setQrImgFailed(true)}
-                        className="w-full h-auto object-contain block rounded-xl"
-                      />
-                    ) : (
-                      <div className="p-6 text-center text-[#092F25]">
-                        <QrCode className="w-12 h-12 mx-auto mb-2" />
-                        <p className="text-sm font-medium">{TRUST_INFO.bank.accountName}</p>
-                        <p className="font-mono text-xs mt-1">{TRUST_INFO.bank.upiId}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="sm:col-span-6 flex flex-col gap-4">
-                  <div className="p-4 rounded-xl bg-white/[0.06] border border-white/10">
-                    <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#D6B56D]">
-                      <Building2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>{TRUST_INFO.bank.bankName}</span>
+            <div className="lg:col-span-6 min-w-0">
+              <Tilt3DCard maxTilt={3.5} glowColor="rgba(214, 181, 109, 0.18)" className="h-full">
+                <div className="h-full rounded-2xl bg-luxury-dark text-white border border-white/14 shadow-[0_26px_58px_-22px_rgba(6,30,25,0.55)] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                  <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/12">
+                    <div>
+                      <p className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold">
+                        Official Verified QR
+                      </p>
+                      <h3 className="font-display text-xl sm:text-2xl font-semibold text-white mt-0.5">
+                        Scan &amp; Pay Securely
+                      </h3>
                     </div>
-                    <p className="font-display text-xl font-semibold text-white mt-1.5 leading-snug">
-                      {TRUST_INFO.name}
-                    </p>
-                    <p className="text-xs font-mono text-[#FAF8F1]/75 mt-1">
-                      {TRUST_INFO.bank.accountName}
-                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setQrModalOpen(true)}
+                      aria-label="Enlarge UPI QR code"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white backdrop-blur-md transition-colors whitespace-nowrap shrink-0 min-h-[38px]"
+                    >
+                      <Maximize2 className="w-3.5 h-3.5 text-[#D6B56D]" />
+                      <span>Zoom QR</span>
+                    </button>
                   </div>
 
-                  <p className="text-xs sm:text-[13px] text-[#FAF8F1]/78 leading-relaxed">
-                    Accepted across Google Pay, PhonePe, BHIM UPI, Paytm, CRED, and ICICI iMobile.
-                  </p>
-                </div>
-              </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                    <div className="sm:col-span-6 min-w-0 flex justify-center">
+                      <div className="w-full max-w-[230px] rounded-2xl overflow-hidden bg-white p-2.5 shadow-xl">
+                        {!qrImgFailed ? (
+                          <img
+                            src={TRUST_INFO.bank.qrStandeeImage}
+                            alt="Verified ICICI Bank UPI QR code for M/S. Chandana Seva Trust"
+                            referrerPolicy="no-referrer"
+                            onError={() => setQrImgFailed(true)}
+                            className="w-full h-auto object-contain block rounded-xl"
+                          />
+                        ) : (
+                          <div className="p-6 text-center text-[#092F25]">
+                            <QrCode className="w-12 h-12 mx-auto mb-2" />
+                            <p className="text-sm font-medium">{TRUST_INFO.bank.accountName}</p>
+                            <p className="font-mono text-xs mt-1">{TRUST_INFO.bank.upiId}</p>
+                          </div>
+                        )}
+                      </div>
+                    </div>
 
-              <div>
-                <p className="text-xs uppercase tracking-wider text-[#FAF8F1]/70 font-semibold mb-2">
-                  Verified UPI / VPA ID
-                </p>
-                <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#061E19]/80 border border-white/12">
-                  <code className="font-mono text-xs sm:text-[13px] font-medium text-[#FAF8F1] truncate">
-                    {TRUST_INFO.bank.upiId}
-                  </code>
-                  <button
-                    type="button"
-                    onClick={handleCopyUpi}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D6B56D] hover:bg-[#E4C98A] text-[#061E19] text-xs font-bold transition-colors whitespace-nowrap shrink-0"
-                  >
-                    {copiedUpi ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                    <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
-                  </button>
-                </div>
-              </div>
+                    <div className="sm:col-span-6 min-w-0 flex flex-col gap-4">
+                      <div className="p-4 rounded-xl bg-white/[0.07] backdrop-blur-md border border-white/12">
+                        <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#D6B56D]">
+                          <Building2 className="w-3.5 h-3.5 shrink-0" />
+                          <span>{TRUST_INFO.bank.bankName}</span>
+                        </div>
+                        <p className="font-display text-xl font-semibold text-white mt-1.5 leading-snug">
+                          {TRUST_INFO.name}
+                        </p>
+                        <p className="text-xs font-mono text-[#FAF8F1]/75 mt-1">
+                          {TRUST_INFO.bank.accountName}
+                        </p>
+                      </div>
 
-              <div className="pt-4 border-t border-white/12 flex items-center gap-2.5 text-xs text-[#FAF8F1]/82 font-medium">
-                <ShieldCheck className="w-4 h-4 shrink-0 text-[#D6B56D]" />
-                <span>
-                  Direct Trust settlement with verifiable UTR tracking and Section 80G receipt
-                  option.
-                </span>
-              </div>
+                      <p className="text-xs sm:text-[13px] text-[#FAF8F1]/78 leading-relaxed">
+                        Accepted across Google Pay, PhonePe, BHIM UPI, Paytm, CRED, and ICICI
+                        iMobile.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase tracking-wider text-[#FAF8F1]/70 font-semibold mb-2">
+                      Verified UPI / VPA ID
+                    </p>
+                    <div className="flex items-center justify-between gap-2.5 min-w-0 p-3.5 rounded-xl bg-[#061E19]/75 backdrop-blur-md border border-white/14">
+                      <code className="font-mono text-xs sm:text-[13px] font-medium text-[#FAF8F1] truncate min-w-0 flex-1">
+                        {TRUST_INFO.bank.upiId}
+                      </code>
+                      <button
+                        type="button"
+                        onClick={handleCopyUpi}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D6B56D] hover:bg-[#E4C98A] text-[#061E19] text-xs font-bold active:scale-[0.97] transition-all whitespace-nowrap shrink-0"
+                      >
+                        {copiedUpi ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
+                        <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/12 flex items-center gap-2.5 text-xs text-[#FAF8F1]/82 font-medium">
+                    <ShieldCheck className="w-4 h-4 shrink-0 text-[#D6B56D]" />
+                    <span>
+                      Direct Trust settlement with verifiable UTR tracking and Section 80G receipt
+                      option.
+                    </span>
+                  </div>
+                </div>
+              </Tilt3DCard>
             </div>
 
-            <div className="lg:col-span-6 bg-white rounded-2xl border border-[#092F25]/10 shadow-[0_20px_48px_-24px_rgba(6,30,25,0.18)] p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-6 min-w-0 glass-surface-light rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <div
                   role="tablist"
                   aria-label="Contribution options and tax details"
-                  className="grid grid-cols-1 sm:grid-cols-3 gap-1 p-1.5 bg-[#FAF8F1] border border-[#092F25]/10 rounded-xl mb-6"
+                  className="grid grid-cols-1 sm:grid-cols-3 gap-1 p-1.5 bg-[#FAF8F1]/90 border border-[#092F25]/10 rounded-xl mb-6"
                 >
                   {(
                     [
@@ -280,7 +290,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                         {active && (
                           <motion.span
                             layoutId="donate-tab-pill"
-                            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+                            transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
                             aria-hidden="true"
                             className="absolute inset-0 rounded-lg bg-[#092F25] shadow-xs -z-10"
                           />
@@ -298,7 +308,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                      transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                     >
                       <h3 className="font-display text-2xl font-semibold text-[#092F25] mb-2">
                         Choose a contribution tier or custom amount
@@ -319,10 +329,10 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                                 setSelectedAmount(preset.amount);
                                 setAmount(String(preset.amount));
                               }}
-                              className={`p-3.5 rounded-xl border text-left transition-all ${
+                              className={`p-3.5 rounded-xl border text-left active:scale-[0.98] transition-all ${
                                 isSelected
-                                  ? 'border-[#092F25] bg-[#092F25] text-white shadow-xs'
-                                  : 'border-[#092F25]/12 bg-[#FAF8F1] hover:bg-[#F0EBDD] text-[#092F25]'
+                                  ? 'border-[#092F25] bg-[#092F25] text-white shadow-[0_12px_26px_-12px_rgba(6,30,25,0.5)]'
+                                  : 'border-[#092F25]/12 bg-[#FAF8F1] hover:bg-[#F0EBDD] hover:border-[#D6B56D]/60 text-[#092F25]'
                               }`}
                             >
                               <span
@@ -362,7 +372,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                             setSelectedAmount(val);
                             if (val > 0) setAmount(String(val));
                           }}
-                          className="w-full px-4 py-3 rounded-xl border border-[#092F25]/15 bg-[#FAF8F1] text-[#092F25] font-mono font-semibold text-base tabular-nums focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all"
+                          className="w-full px-4 py-3 rounded-xl border border-[#092F25]/15 bg-[#FAF8F1]/85 text-[#092F25] font-mono font-semibold text-base tabular-nums focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all"
                         />
                       </div>
                     </motion.div>
@@ -374,7 +384,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                      transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                       className="space-y-5"
                     >
                       <div className="flex items-start gap-3 p-4 rounded-xl bg-[#FAF8F1] border border-[#092F25]/10">
@@ -434,7 +444,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+                      transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
                       onSubmit={handleReceiptSubmit}
                       noValidate
                       className="space-y-4"
@@ -595,7 +605,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#092F25] hover:bg-[#145B43] disabled:opacity-60 text-white text-sm font-semibold transition-colors min-h-[44px]"
+                        className="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#092F25] hover:bg-[#145B43] disabled:opacity-60 text-white text-sm font-semibold active:scale-[0.98] transition-all min-h-[44px]"
                       >
                         {submitting ? 'Submitting Request...' : 'Submit 80G Receipt Request'}
                       </button>
@@ -606,16 +616,18 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
 
               {activeTab === 'upi' && (
                 <div className="pt-5 mt-5 border-t border-[#F0EBDD] flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                  <a
-                    href={upiHref}
-                    className="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#092F25] hover:bg-[#145B43] text-white font-semibold text-sm shadow-sm transition-all whitespace-nowrap min-h-[44px]"
-                  >
-                    <span>Pay ₹{selectedAmount.toLocaleString('en-IN')} via UPI App</span>
-                  </a>
+                  <Magnetic strength={0.14} className="w-full sm:w-auto">
+                    <a
+                      href={upiHref}
+                      className="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#092F25] hover:bg-[#145B43] text-white font-semibold text-sm shadow-[0_12px_28px_-10px_rgba(6,30,25,0.45)] active:scale-[0.98] transition-all whitespace-nowrap min-h-[44px]"
+                    >
+                      <span>Pay ₹{selectedAmount.toLocaleString('en-IN')} via UPI App</span>
+                    </a>
+                  </Magnetic>
                   <button
                     type="button"
                     onClick={() => setActiveTab('receipt')}
-                    className="inline-flex items-center justify-center px-4 py-3 rounded-full border border-[#092F25]/15 bg-[#FAF8F1] hover:bg-[#F0EBDD] text-sm font-semibold text-[#092F25] transition-colors whitespace-nowrap min-h-[44px]"
+                    className="inline-flex items-center justify-center px-4 py-3 rounded-full border border-[#092F25]/15 bg-[#FAF8F1] hover:bg-[#F0EBDD] text-sm font-semibold text-[#092F25] active:scale-[0.98] transition-all sm:whitespace-nowrap min-h-[44px]"
                   >
                     Already Paid? Request 80G Receipt
                   </button>
@@ -652,7 +664,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setQrModalOpen(false)}
           >
             <motion.div
@@ -660,7 +672,7 @@ export function DonateSection({ csrfToken, onRefreshCsrf }: DonateSectionProps) 
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-              className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl"
+              className="bg-white/95 backdrop-blur-xl rounded-2xl max-w-md w-full overflow-hidden border border-white/30 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-5 py-4 border-b border-[#F0EBDD]">

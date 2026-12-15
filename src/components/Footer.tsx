@@ -20,10 +20,14 @@ export function Footer() {
   }, [activePolicy]);
 
   return (
-    <footer className="relative bg-[#061E19] text-[#FAF8F1] pt-14 pb-24 sm:pb-9 border-t border-white/10">
+    <footer className="relative bg-luxury-dark text-[#FAF8F1] pt-14 pb-24 sm:pb-9 border-t border-white/10">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D6B56D]/45 to-transparent"
+      />
       <div className="site-container">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
-          <div className="md:col-span-5">
+          <div className="md:col-span-5 min-w-0">
             <div className="flex items-center gap-3.5 mb-4">
               <div className="bg-white rounded-xl px-2.5 py-1.5 inline-flex items-center justify-center shadow-sm shrink-0">
                 <img
@@ -45,7 +49,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-3 min-w-0">
             <h3 className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-4">
               Quick Navigation
             </h3>
@@ -95,7 +99,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="md:col-span-4 min-w-0">
             <h3 className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-4">
               Contact Information
             </h3>

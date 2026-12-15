@@ -53,7 +53,7 @@ export function SectionHeader({
         </p>
       )}
 
-      {rightSlot && <div className="shrink-0">{rightSlot}</div>}
+      {rightSlot && <div className="min-w-0 max-w-full">{rightSlot}</div>}
     </div>
   );
 }
