@@ -87,39 +87,39 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
   };
 
   const inputClass =
-    'w-full px-3.5 py-2.5 rounded-xl border border-[#092F25]/15 bg-[#FAF8F1]/85 text-sm text-[#092F25] placeholder:text-[#092F25]/45 focus:bg-white focus:border-[#145B43] focus:ring-2 focus:ring-[#145B43]/15 outline-none transition-all';
+    'w-full px-3.5 py-2.5 rounded-xl border border-[#111312]/14 bg-[#F7F4EE] text-sm text-[#111312] placeholder:text-[#525754]/60 focus:bg-white focus:border-[#1B4D3E] focus:ring-2 focus:ring-[#1B4D3E]/15 outline-none transition-all';
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden section-pad bg-luxury-cream"
+      className="relative overflow-hidden section-pad bg-[#F7F4EE]"
     >
       <div className="site-container">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
             <div className="lg:col-span-5 min-w-0">
-              <Tilt3DCard maxTilt={3.5} glowColor="rgba(214, 181, 109, 0.16)" className="h-full">
-                <div className="h-full flex flex-col justify-between rounded-2xl bg-luxury-dark text-white border border-white/14 p-6 sm:p-8 shadow-[0_26px_58px_-22px_rgba(6,30,25,0.55)]">
+              <Tilt3DCard maxTilt={3.5} glowColor="rgba(217, 79, 30, 0.16)" className="h-full">
+                <div className="h-full flex flex-col justify-between rounded-3xl bg-moss-stage text-[#F7F4EE] p-7 sm:p-9 shadow-[0_28px_60px_-24px_rgba(16,50,39,0.5)]">
                   <div>
-                    <div className="flex items-center gap-3 mb-3.5">
-                      <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#D6B56D] shrink-0" />
-                      <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#D6B56D]">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D94F1E] shrink-0" />
+                      <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#F7F4EE]/78">
                         Connect With Us
                       </p>
                     </div>
-                    <h2 className="font-display text-3xl sm:text-[2.25rem] font-semibold text-white leading-[1.15] tracking-tight mb-4">
+                    <h2 className="font-display text-3xl sm:text-[2.4rem] font-bold text-white leading-[1.08] tracking-[-0.02em] mb-4">
                       Join a distribution drive or reach our Trust team.
                     </h2>
-                    <p className="text-sm sm:text-base text-[#FAF8F1]/80 leading-relaxed mb-8">
+                    <p className="text-sm sm:text-base text-[#F7F4EE]/80 leading-relaxed mb-8">
                       Whether you wish to volunteer at a school drive, nominate a rural school
                       needing support, or confirm a contribution, our team is ready to assist.
                     </p>
                   </div>
 
-                  <div className="space-y-4 pt-6 border-t border-white/12">
-                    <div className="flex items-start gap-3.5 pb-4 border-b border-white/10">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/12 flex items-center justify-center shrink-0 mt-0.5">
-                        <Phone className="w-4 h-4 text-[#D6B56D]" />
+                  <div className="space-y-4 pt-6 border-t border-white/14">
+                    <div className="flex items-start gap-3.5 pb-4 border-b border-white/12">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/12 flex items-center justify-center shrink-0 mt-0.5">
+                        <Phone className="w-4 h-4 text-[#D94F1E]" />
                       </div>
                       <div>
                         <p className="text-xs uppercase tracking-wider text-white/65 font-semibold">
@@ -127,15 +127,15 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                         </p>
                         <a
                           href={`tel:+91${TRUST_INFO.phoneRaw}`}
-                          className="text-sm font-mono font-semibold text-white hover:text-[#D6B56D] mt-0.5 inline-block transition-colors"
+                          className="text-sm font-mono font-semibold text-white hover:text-[#F7F4EE]/80 mt-0.5 inline-block transition-colors"
                         >
                           {TRUST_INFO.phoneDisplay}
                         </a>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-3.5 pb-4 border-b border-white/10">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/12 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="flex items-start gap-3.5 pb-4 border-b border-white/12">
+                      <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/12 flex items-center justify-center shrink-0 mt-0.5">
                         <MessageCircle className="w-4 h-4 text-[#86EFAC]" />
                       </div>
                       <div>
@@ -146,7 +146,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                           href={TRUST_INFO.whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm font-semibold text-white hover:text-[#D6B56D] mt-0.5 inline-block transition-colors"
+                          className="text-sm font-semibold text-white hover:text-[#F7F4EE]/80 mt-0.5 inline-block transition-colors"
                         >
                           Message Chandana Seva Trust on WhatsApp
                         </a>
@@ -154,8 +154,8 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                     </div>
 
                     <div className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-white/10 backdrop-blur-sm border border-white/12 flex items-center justify-center shrink-0 mt-0.5">
-                        <Mail className="w-4 h-4 text-[#D6B56D]" />
+                      <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/12 flex items-center justify-center shrink-0 mt-0.5">
+                        <Mail className="w-4 h-4 text-[#D94F1E]" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs uppercase tracking-wider text-white/65 font-semibold">
@@ -163,7 +163,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                         </p>
                         <a
                           href={`mailto:${TRUST_INFO.email}`}
-                          className="text-sm font-medium text-white hover:text-[#D6B56D] mt-0.5 inline-block break-all transition-colors"
+                          className="text-sm font-medium text-white hover:text-[#F7F4EE]/80 mt-0.5 inline-block break-all transition-colors"
                         >
                           {TRUST_INFO.email}
                         </a>
@@ -174,12 +174,12 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
               </Tilt3DCard>
             </div>
 
-            <div className="lg:col-span-7 min-w-0 glass-surface-light rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div className="lg:col-span-7 min-w-0 bg-white rounded-3xl border border-[#111312]/10 shadow-[0_24px_54px_-26px_rgba(17,19,18,0.16)] p-7 sm:p-9 lg:p-10 flex flex-col justify-between">
               <div>
-                <h3 className="font-display text-2xl sm:text-[1.75rem] font-semibold text-[#092F25] mb-1.5">
+                <h3 className="font-display text-2xl sm:text-[1.85rem] font-bold text-[#111312] mb-1.5">
                   Send a Message or Volunteer Inquiry
                 </h3>
-                <p className="text-sm text-[#092F25]/72 mb-6">
+                <p className="text-sm text-[#525754] mb-6">
                   Fields marked * are required. Our team responds within 24 hours.
                 </p>
 
@@ -188,7 +188,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                     role="status"
                     className={`mb-6 p-4 rounded-xl border text-sm ${
                       status.type === 'success'
-                        ? 'bg-[#145B43]/10 border-[#145B43]/30 text-[#092F25]'
+                        ? 'bg-[#1B4D3E]/10 border-[#1B4D3E]/30 text-[#1B4D3E]'
                         : 'bg-red-50 border-red-200 text-red-800'
                     }`}
                   >
@@ -205,7 +205,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#092F25]/70 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#525754] mb-1.5"
                     >
                       Full Name *
                     </label>
@@ -223,7 +223,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#092F25]/70 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#525754] mb-1.5"
                     >
                       Email Address *
                     </label>
@@ -243,7 +243,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#092F25]/70 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#525754] mb-1.5"
                     >
                       Mobile Number *
                     </label>
@@ -261,7 +261,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="block text-xs font-semibold uppercase tracking-wider text-[#092F25]/70 mb-1.5"
+                      className="block text-xs font-semibold uppercase tracking-wider text-[#525754] mb-1.5"
                     >
                       Inquiry Type *
                     </label>
@@ -285,7 +285,7 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-semibold uppercase tracking-wider text-[#092F25]/70 mb-1.5"
+                    className="block text-xs font-semibold uppercase tracking-wider text-[#525754] mb-1.5"
                   >
                     Message *
                   </label>
@@ -300,12 +300,12 @@ export function ContactSection({ csrfToken, onRefreshCsrf }: ContactSectionProps
                   {errors.message && <p className="text-xs text-red-700 mt-1">{errors.message}</p>}
                 </div>
 
-                <div>
-                  <Magnetic strength={0.14} className="w-full sm:w-auto">
+                <div className="pt-1">
+                  <Magnetic strength={0.14} className="w-full sm:w-auto inline-block">
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#092F25] hover:bg-[#145B43] disabled:opacity-60 text-white text-sm font-semibold shadow-[0_12px_28px_-10px_rgba(6,30,25,0.45)] active:scale-[0.98] transition-all min-h-[46px]"
+                      className="btn-sheen w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#D94F1E] hover:bg-[#B63E14] disabled:opacity-60 text-white text-sm font-semibold shadow-[0_14px_28px_-10px_rgba(217,79,30,0.55)] active:scale-[0.98] transition-all min-h-[46px]"
                     >
                       {submitting ? 'Sending Inquiry...' : 'Send Inquiry'}
                     </button>

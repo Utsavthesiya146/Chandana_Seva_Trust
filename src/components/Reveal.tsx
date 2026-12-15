@@ -22,7 +22,7 @@ export function Reveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
       transition={{
-        duration: 0.65,
+        duration: 0.68,
         delay: delayMs / 1000,
         ease: EDITORIAL_EASE,
       }}
@@ -78,7 +78,7 @@ export function StaggerCard({ children, className = '' }: StaggerCardProps) {
           opacity: 1,
           y: 0,
           transition: {
-            duration: 0.6,
+            duration: 0.62,
             ease: EDITORIAL_EASE,
           },
         },

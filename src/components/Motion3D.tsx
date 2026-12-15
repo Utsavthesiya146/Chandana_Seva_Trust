@@ -18,7 +18,7 @@ export function Tilt3DCard({
   children,
   className = '',
   maxTilt = 4.5,
-  glowColor = 'rgba(214, 181, 109, 0.16)',
+  glowColor = 'rgba(217, 79, 30, 0.14)',
 }: Tilt3DCardProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReduced = useReducedMotion();

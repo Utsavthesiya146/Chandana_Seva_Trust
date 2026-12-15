@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion, useScroll } from 'motion/react';
 import { TRUST_INFO } from '../data/trustData';
 import { Magnetic } from './Motion3D';
@@ -20,18 +20,8 @@ const NAV_LINKS = [
 
 export function Navbar({ activeSection }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const { scrollYProgress } = useScroll();
   const prefersReduced = useReducedMotion();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -56,163 +46,156 @@ export function Navbar({ activeSection }: NavbarProps) {
         <motion.div
           aria-hidden="true"
           style={{ scaleX: scrollYProgress }}
-          className="fixed top-0 inset-x-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-[#145B43] via-[#D6B56D] to-[#145B43] pointer-events-none"
+          className="fixed top-0 inset-x-0 z-50 h-[2.5px] origin-left bg-[#D94F1E] pointer-events-none"
         />
       )}
 
-      <header className="fixed top-3 sm:top-4 inset-x-0 z-40 pointer-events-none">
-        <div className="site-container">
-          <div
-            className={`pointer-events-auto rounded-full px-3.5 sm:px-5 h-16 sm:h-[4.25rem] flex items-center justify-between gap-4 sm:gap-6 transition-all duration-500 ${
-              scrolled
-                ? 'bg-[#FAF8F1]/84 backdrop-blur-2xl border border-[#092F25]/12 shadow-[0_20px_48px_-16px_rgba(6,30,25,0.24),inset_0_1px_0_rgba(255,255,255,0.9)]'
-                : 'bg-[#061E19]/52 backdrop-blur-2xl border border-white/18 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.58),inset_0_1px_0_rgba(255,255,255,0.2)]'
-            }`}
+      <header className="fixed top-3 sm:top-5 inset-x-0 z-40 pointer-events-none">
+        <div className="site-container flex items-center justify-between gap-4">
+          <a
+            href="#home"
+            aria-label={`${TRUST_INFO.name} Home`}
+            onClick={(e) => handleLinkClick(e, 'home')}
+            className="pointer-events-auto inline-flex items-center rounded-full bg-white/92 backdrop-blur-xl border border-[#111312]/10 px-3 sm:px-4 py-1.5 shadow-[0_12px_32px_-12px_rgba(17,19,18,0.28)] hover:bg-white transition-all duration-200 shrink-0"
           >
-            <a
-              href="#home"
-              aria-label={`${TRUST_INFO.name} Home`}
-              onClick={(e) => handleLinkClick(e, 'home')}
-              className={`flex items-center whitespace-nowrap shrink-0 focus-visible:rounded-full transition-all duration-300 ${
-                scrolled
-                  ? 'px-1 py-0.5'
-                  : 'bg-white/95 px-2.5 sm:px-3 py-1 rounded-full shadow-xs'
-              }`}
-            >
-              <img
-                src={TRUST_INFO.logo}
-                alt="Chandana Seva Trust"
-                referrerPolicy="no-referrer"
-                className="h-8 sm:h-10 w-auto object-contain"
-              />
-            </a>
+            <img
+              src={TRUST_INFO.logo}
+              alt="Chandana Seva Trust"
+              referrerPolicy="no-referrer"
+              className="h-8 sm:h-9 w-auto object-contain"
+            />
+          </a>
 
-            <nav
-              aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-6 xl:gap-7 text-[14px] font-medium tracking-[0.01em]"
+          <nav
+            aria-label="Primary Navigation"
+            className="pointer-events-auto hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-[#111312]/86 backdrop-blur-2xl border border-white/14 shadow-[0_20px_48px_-14px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.14)]"
+          >
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.id;
+              return (
+                <a
+                  key={link.id}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative px-4 py-2 text-[13.5px] font-medium rounded-full transition-colors duration-200 whitespace-nowrap shrink-0 z-10 ${
+                    isActive
+                      ? 'text-[#111312] font-semibold'
+                      : 'text-[#F7F4EE]/82 hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-dock-pill"
+                      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-[#F7F4EE] shadow-xs -z-10"
+                    />
+                  )}
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="pointer-events-auto flex items-center gap-2.5 shrink-0">
+            <div className="hidden sm:inline-block">
+              <Magnetic strength={0.16}>
+                <a
+                  href="#donate"
+                  className="btn-sheen group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#D94F1E] hover:bg-[#B63E14] text-white text-[13.5px] font-semibold shadow-[0_14px_30px_-10px_rgba(217,79,30,0.65)] active:scale-[0.98] transition-all whitespace-nowrap shrink-0 min-h-[42px]"
+                >
+                  <span>Support a Drive</span>
+                  <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </Magnetic>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation-drawer"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#111312]/90 backdrop-blur-xl border border-white/15 text-white shadow-lg hover:bg-[#111312] transition-colors"
             >
-              {NAV_LINKS.map((link) => {
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-navigation-drawer"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+            className="fixed inset-0 z-50 lg:hidden bg-[#111312]/96 backdrop-blur-2xl text-[#F7F4EE] flex flex-col justify-between p-6 sm:p-8"
+          >
+            <div className="flex items-center justify-between">
+              <a
+                href="#home"
+                onClick={(e) => handleLinkClick(e, 'home')}
+                className="inline-flex items-center rounded-full bg-white px-3.5 py-1.5"
+              >
+                <img
+                  src={TRUST_INFO.logo}
+                  alt="Chandana Seva Trust"
+                  referrerPolicy="no-referrer"
+                  className="h-8 w-auto object-contain"
+                />
+              </a>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="w-11 h-11 rounded-full border border-white/20 bg-white/10 text-white inline-flex items-center justify-center hover:bg-white/20 transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile Navigation" className="flex flex-col gap-2 my-auto py-8">
+              {NAV_LINKS.map((link, idx) => {
                 const isActive = activeSection === link.id;
                 return (
-                  <a
+                  <motion.a
                     key={link.id}
                     href={link.href}
+                    initial={{ opacity: 0, x: -14 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: idx * 0.04, ease: EDITORIAL_EASE }}
                     onClick={(e) => handleLinkClick(e, link.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`group relative py-2 whitespace-nowrap shrink-0 transition-colors duration-200 ${
-                      scrolled
-                        ? isActive
-                          ? 'text-[#092F25] font-semibold'
-                          : 'text-[#092F25]/72 hover:text-[#092F25]'
-                        : isActive
-                          ? 'text-[#D6B56D] font-semibold'
-                          : 'text-[#FAF8F1]/88 hover:text-[#D6B56D]'
+                    className={`py-3 px-4 rounded-2xl font-display text-2xl sm:text-3xl font-semibold flex items-center justify-between transition-colors ${
+                      isActive
+                        ? 'bg-white/10 text-[#D94F1E]'
+                        : 'text-[#F7F4EE]/90 hover:text-white hover:bg-white/5'
                     }`}
                   >
-                    {link.label}
-                    {isActive ? (
-                      <motion.span
-                        layoutId="navbar-active-underline"
-                        transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                        aria-hidden="true"
-                        className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full ${
-                          scrolled
-                            ? 'bg-gradient-to-r from-[#145B43] to-[#D6B56D]'
-                            : 'bg-[#D6B56D] shadow-[0_0_8px_rgba(214,181,109,0.65)]'
-                        }`}
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className={`absolute left-0 right-0 bottom-0 h-[2px] rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-250 origin-left ${
-                          scrolled ? 'bg-[#D6B56D]' : 'bg-[#D6B56D]/80'
-                        }`}
-                      />
+                    <span>{link.label}</span>
+                    {isActive && (
+                      <span className="font-sans text-xs uppercase tracking-widest text-[#F7F4EE]/75">
+                        Current
+                      </span>
                     )}
-                  </a>
+                  </motion.a>
                 );
               })}
             </nav>
 
-            <div className="flex items-center gap-2.5 shrink-0">
-              <div className="hidden sm:inline-block">
-                <Magnetic strength={0.16}>
-                  <a
-                    href="#donate"
-                    className={`btn-shimmer inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-full transition-all duration-300 active:scale-[0.98] whitespace-nowrap shrink-0 min-h-[40px] ${
-                      scrolled
-                        ? 'bg-[#092F25] hover:bg-[#145B43] text-white shadow-[0_10px_24px_-10px_rgba(6,30,25,0.6)]'
-                        : 'bg-[#D6B56D] hover:bg-[#E4C98A] text-[#061E19] font-bold shadow-[0_10px_28px_-8px_rgba(214,181,109,0.6)]'
-                    }`}
-                  >
-                    Support a Drive
-                  </a>
-                </Magnetic>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setMobileOpen((prev) => !prev)}
-                aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                aria-expanded={mobileOpen}
-                aria-controls="mobile-navigation-drawer"
-                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border transition-colors ${
-                  scrolled
-                    ? 'border-[#092F25]/15 bg-white/80 text-[#092F25] hover:bg-[#F0EBDD]'
-                    : 'border-white/25 bg-white/10 text-white hover:bg-white/20'
-                }`}
-              >
-                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
-
-          <AnimatePresence initial={false}>
-            {mobileOpen && (
-              <motion.div
-                id="mobile-navigation-drawer"
-                initial={{ height: 0, opacity: 0, y: -6 }}
-                animate={{ height: 'auto', opacity: 1, y: 0 }}
-                exit={{ height: 0, opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                className="pointer-events-auto lg:hidden mt-2.5 overflow-hidden rounded-3xl bg-[#FAF8F1]/92 backdrop-blur-2xl border border-[#092F25]/12 shadow-[0_24px_54px_-16px_rgba(6,30,25,0.35)]"
-              >
-                <nav aria-label="Mobile Navigation" className="p-4 flex flex-col gap-1.5">
-                  {NAV_LINKS.map((link) => {
-                    const isActive = activeSection === link.id;
-                    return (
-                      <a
-                        key={link.id}
-                        href={link.href}
-                        onClick={(e) => handleLinkClick(e, link.id)}
-                        className={`px-4 py-3 rounded-2xl text-[15px] font-medium transition-colors min-h-[44px] flex items-center justify-between ${
-                          isActive
-                            ? 'bg-[#092F25] text-white font-semibold'
-                            : 'text-[#092F25] hover:bg-[#F0EBDD]/80'
-                        }`}
-                      >
-                        <span>{link.label}</span>
-                        {isActive && (
-                          <span className="text-[11px] uppercase tracking-wider font-semibold text-[#D6B56D]">
-                            Current
-                          </span>
-                        )}
-                      </a>
-                    );
-                  })}
-                  <a
-                    href="#donate"
-                    onClick={() => setMobileOpen(false)}
-                    className="btn-shimmer mt-2 px-4 py-3.5 rounded-2xl text-center text-sm font-bold text-[#061E19] bg-[#D6B56D] hover:bg-[#E4C98A] transition-colors min-h-[46px]"
-                  >
-                    Support a Drive · UPI / 80G
-                  </a>
-                </nav>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </header>
+            <a
+              href="#donate"
+              onClick={() => setMobileOpen(false)}
+              className="btn-sheen w-full py-4 rounded-full text-center text-base font-bold text-white bg-[#D94F1E] hover:bg-[#B63E14] shadow-lg transition-colors"
+            >
+              Support a Drive · UPI / 80G
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

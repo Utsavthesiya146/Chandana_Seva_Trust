@@ -20,15 +20,11 @@ export function Footer() {
   }, [activePolicy]);
 
   return (
-    <footer className="relative bg-luxury-dark text-[#FAF8F1] pt-14 pb-24 sm:pb-9 border-t border-white/10">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D6B56D]/45 to-transparent"
-      />
+    <footer className="relative bg-obsidian-stage text-[#F7F4EE] pt-16 pb-24 sm:pb-10 border-t border-white/10">
       <div className="site-container">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-10 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-white/10">
           <div className="md:col-span-5 min-w-0">
-            <div className="flex items-center gap-3.5 mb-4">
+            <div className="flex items-center gap-3.5 mb-5">
               <div className="bg-white rounded-xl px-2.5 py-1.5 inline-flex items-center justify-center shadow-sm shrink-0">
                 <img
                   src={TRUST_INFO.logo}
@@ -39,10 +35,10 @@ export function Footer() {
               </div>
               <div>
                 <p className="font-display text-xl font-bold text-white">{TRUST_INFO.name}</p>
-                <p className="text-xs text-[#D6B56D]">{TRUST_INFO.kannadaName}</p>
+                <p className="text-xs text-[#D94F1E] font-medium">{TRUST_INFO.kannadaName}</p>
               </div>
             </div>
-            <p className="text-sm text-[#FAF8F1]/75 leading-relaxed max-w-md">
+            <p className="text-sm text-[#F7F4EE]/72 leading-relaxed max-w-md">
               A charitable trust serving rural schools and families through winter clothing drives,
               school uniform distributions, nutrition kits, and community welfare under{' '}
               {TRUST_INFO.founderName}&apos;s initiative.
@@ -50,24 +46,24 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 min-w-0">
-            <h3 className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-4">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#D94F1E] font-semibold mb-4">
               Quick Navigation
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#home" className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors">
+                <a href="#home" className="text-[#F7F4EE]/78 hover:text-white transition-colors">
                   Home
                 </a>
               </li>
               <li>
-                <a href="#about" className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors">
+                <a href="#about" className="text-[#F7F4EE]/78 hover:text-white transition-colors">
                   About Us
                 </a>
               </li>
               <li>
                 <a
                   href="#services"
-                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#F7F4EE]/78 hover:text-white transition-colors"
                 >
                   Services
                 </a>
@@ -75,7 +71,7 @@ export function Footer() {
               <li>
                 <a
                   href="#gallery"
-                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#F7F4EE]/78 hover:text-white transition-colors"
                 >
                   Gallery
                 </a>
@@ -83,7 +79,7 @@ export function Footer() {
               <li>
                 <a
                   href="#donate"
-                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#F7F4EE]/78 hover:text-white transition-colors"
                 >
                   UPI &amp; 80G Support
                 </a>
@@ -91,7 +87,7 @@ export function Footer() {
               <li>
                 <a
                   href="#contact"
-                  className="text-[#FAF8F1]/80 hover:text-[#D6B56D] transition-colors"
+                  className="text-[#F7F4EE]/78 hover:text-white transition-colors"
                 >
                   Contact Us
                 </a>
@@ -100,15 +96,15 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 min-w-0">
-            <h3 className="text-xs uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-4">
+            <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-[#D94F1E] font-semibold mb-4">
               Contact Information
             </h3>
-            <div className="space-y-2.5 text-sm text-[#FAF8F1]/80">
+            <div className="space-y-2.5 text-sm text-[#F7F4EE]/78">
               <p>
                 Phone:{' '}
                 <a
                   href={`tel:+91${TRUST_INFO.phoneRaw}`}
-                  className="font-mono hover:text-[#D6B56D] transition-colors"
+                  className="font-mono hover:text-white transition-colors"
                 >
                   {TRUST_INFO.phoneDisplay}
                 </a>
@@ -117,7 +113,7 @@ export function Footer() {
                 Email:{' '}
                 <a
                   href={`mailto:${TRUST_INFO.email}`}
-                  className="hover:text-[#D6B56D] transition-colors break-all"
+                  className="hover:text-white transition-colors break-all"
                 >
                   {TRUST_INFO.email}
                 </a>
@@ -128,7 +124,7 @@ export function Footer() {
                   href={TRUST_INFO.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#D6B56D] transition-colors"
+                  className="hover:text-white transition-colors"
                 >
                   Direct WhatsApp Chat
                 </a>
@@ -137,32 +133,32 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF8F1]/72">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F7F4EE]/68">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-5">
             <button
               type="button"
               onClick={() => setActivePolicy(LEGAL_POLICIES.privacy)}
-              className="hover:text-[#D6B56D] underline underline-offset-4 transition-colors"
+              className="hover:text-white underline underline-offset-4 transition-colors"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => setActivePolicy(LEGAL_POLICIES.terms)}
-              className="hover:text-[#D6B56D] underline underline-offset-4 transition-colors"
+              className="hover:text-white underline underline-offset-4 transition-colors"
             >
               Terms of Use
             </button>
             <button
               type="button"
               onClick={() => setActivePolicy(LEGAL_POLICIES.tax80g)}
-              className="hover:text-[#D6B56D] underline underline-offset-4 transition-colors"
+              className="hover:text-white underline underline-offset-4 transition-colors"
             >
               80G &amp; Refund Policy
             </button>
           </div>
 
-          <p className="text-center sm:text-right text-sm text-[#FAF8F1]/78">
+          <p className="text-center sm:text-right text-sm text-[#F7F4EE]/76">
             <span>© 2026 | </span>
             <span className="text-white font-medium">With love ❤️</span>{' '}
             <a
@@ -187,7 +183,7 @@ export function Footer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-[#061E19]/85 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 bg-[#111312]/88 backdrop-blur-md flex items-center justify-center p-4"
             onClick={() => setActivePolicy(null)}
           >
             <motion.div
@@ -195,15 +191,15 @@ export function Footer() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
-              className="bg-white text-[#092F25] rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden"
+              className="bg-white text-[#111312] rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between px-6 py-4 border-b border-[#F0EBDD]">
+              <div className="flex items-center justify-between px-6 py-4 border-b border-[#EDE7DC]">
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-[#145B43] font-semibold">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[#D94F1E] font-semibold">
                     {activePolicy.updated}
                   </p>
-                  <h3 className="font-display text-xl font-bold text-[#092F25]">
+                  <h3 className="font-display text-xl font-bold text-[#111312]">
                     {activePolicy.title}
                   </h3>
                 </div>
@@ -211,12 +207,12 @@ export function Footer() {
                   type="button"
                   onClick={() => setActivePolicy(null)}
                   aria-label="Close policy dialog"
-                  className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[#FAF8F1] hover:bg-[#F0EBDD] transition-colors"
+                  className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-[#F7F4EE] hover:bg-[#EDE7DC] transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <div className="p-6 space-y-4 text-sm text-[#092F25]/78 leading-relaxed max-h-[65vh] overflow-y-auto">
+              <div className="p-6 space-y-4 text-sm text-[#525754] leading-relaxed max-h-[65vh] overflow-y-auto">
                 {activePolicy.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}

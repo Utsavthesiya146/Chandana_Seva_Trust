@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ChevronDown, Quote } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FAQS, TESTIMONIALS } from '../data/trustData';
-import { Tilt3DCard } from './Motion3D';
 import { EDITORIAL_EASE, Reveal, StaggerCard, StaggerGrid } from './Reveal';
 import { SectionHeader } from './SectionHeader';
 
@@ -11,61 +10,60 @@ export function TestimonialsFaq() {
 
   return (
     <section id="testimonials" className="relative overflow-hidden">
-      <div className="bg-luxury-dark text-white section-pad">
+      <div className="bg-[#F7F4EE] section-pad border-b border-[#111312]/10">
         <div className="site-container">
           <Reveal>
             <SectionHeader
-              theme="dark"
               eyebrow="Community Voices · Akash HC's Initiative"
               title="Reflections from educators, parents, and field volunteers."
             />
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          <StaggerGrid className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#111312]/12 border-y border-[#111312]/12">
             {TESTIMONIALS.map((item) => (
-              <StaggerCard key={item.id} className="h-full min-w-0">
-                <Tilt3DCard maxTilt={4.5} glowColor="rgba(214, 181, 109, 0.18)" className="h-full">
-                  <figure className="glass-surface-dark h-full p-6 sm:p-7 rounded-2xl hover:border-[#D6B56D]/40 transition-colors duration-300 flex flex-col justify-between">
-                    <div>
-                      <Quote aria-hidden="true" className="w-6 h-6 text-[#D6B56D] mb-4" />
-                      <blockquote className="text-sm sm:text-[15px] text-[#FAF8F1]/90 leading-relaxed">
-                        &ldquo;{item.quote}&rdquo;
-                      </blockquote>
-                    </div>
-                    <figcaption className="mt-6 pt-4 border-t border-white/10">
-                      <p className="font-display text-base font-bold text-white">{item.author}</p>
-                      <p className="text-xs text-[#FAF8F1]/70 mt-0.5">{item.role}</p>
-                      <p className="text-xs text-[#D6B56D] font-medium mt-1">{item.context}</p>
-                    </figcaption>
-                  </figure>
-                </Tilt3DCard>
+              <StaggerCard key={item.id} className="min-w-0">
+                <figure className="h-full py-8 lg:py-10 lg:px-8 lg:first:pl-0 lg:last:pr-0 flex flex-col justify-between">
+                  <div>
+                    <Quote aria-hidden="true" className="w-7 h-7 text-[#D94F1E] mb-5" />
+                    <blockquote className="font-editorial text-[1.32rem] sm:text-[1.45rem] text-[#111312] leading-[1.52] font-medium">
+                      &ldquo;{item.quote}&rdquo;
+                    </blockquote>
+                  </div>
+                  <figcaption className="mt-7 pt-5 border-t border-[#111312]/10">
+                    <p className="font-display text-base font-bold text-[#111312]">{item.author}</p>
+                    <p className="text-xs text-[#525754] mt-0.5">{item.role}</p>
+                    <p className="font-mono text-[11px] text-[#1B4D3E] font-semibold mt-1.5">
+                      {item.context}
+                    </p>
+                  </figcaption>
+                </figure>
               </StaggerCard>
             ))}
           </StaggerGrid>
         </div>
       </div>
 
-      <div id="faq" className="bg-luxury-ivory section-pad border-b border-[#092F25]/10">
+      <div id="faq" className="bg-[#EDE7DC] section-pad border-b border-[#111312]/10">
         <div className="site-container">
           <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
               <div className="lg:col-span-4 min-w-0">
-                <div className="flex items-center gap-3 mb-3">
-                  <span aria-hidden="true" className="h-[1.5px] w-7 bg-[#D6B56D] shrink-0" />
-                  <p className="text-xs uppercase tracking-[0.18em] font-semibold text-[#8A6B29]">
+                <div className="flex items-center gap-3 mb-3.5">
+                  <span aria-hidden="true" className="w-2 h-2 rounded-full bg-[#D94F1E] shrink-0" />
+                  <p className="text-xs uppercase tracking-[0.2em] font-semibold text-[#1B4D3E]">
                     Frequently Asked Questions
                   </p>
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#092F25] leading-tight">
+                <h3 className="font-display text-3xl sm:text-[2.15rem] font-bold text-[#111312] leading-[1.1] tracking-[-0.02em]">
                   Clear answers on donations, 80G receipts, and volunteering.
                 </h3>
-                <p className="text-sm text-[#092F25]/74 mt-3 leading-relaxed">
+                <p className="text-sm sm:text-[15px] text-[#525754] mt-3.5 leading-relaxed">
                   Need additional documentation or want to plan a school sponsorship? Write to us
                   directly below.
                 </p>
               </div>
 
-              <div className="lg:col-span-8 min-w-0 glass-surface-light rounded-2xl divide-y divide-[#F0EBDD] px-6 sm:px-8">
+              <div className="lg:col-span-8 min-w-0 bg-white rounded-3xl border border-[#111312]/10 shadow-[0_20px_48px_-24px_rgba(17,19,18,0.16)] divide-y divide-[#EDE7DC] px-6 sm:px-8">
                 {FAQS.map((faq) => {
                   const isOpen = openFaqId === faq.id;
                   return (
@@ -75,13 +73,13 @@ export function TestimonialsFaq() {
                         aria-expanded={isOpen}
                         aria-controls={`faq-panel-${faq.id}`}
                         onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
-                        className="w-full py-5 flex items-center justify-between gap-4 text-left group transition-colors min-h-[52px]"
+                        className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left group transition-colors min-h-[54px]"
                       >
                         <span
-                          className={`font-display text-base sm:text-lg font-semibold transition-colors ${
+                          className={`font-display text-base sm:text-lg font-bold transition-colors ${
                             isOpen
-                              ? 'text-[#145B43]'
-                              : 'text-[#092F25] group-hover:text-[#145B43]'
+                              ? 'text-[#D94F1E]'
+                              : 'text-[#111312] group-hover:text-[#D94F1E]'
                           }`}
                         >
                           {faq.question}
@@ -89,8 +87,8 @@ export function TestimonialsFaq() {
                         <span
                           className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                             isOpen
-                              ? 'bg-[#092F25] text-[#D6B56D]'
-                              : 'bg-[#FAF8F1] text-[#092F25] group-hover:bg-[#F0EBDD]'
+                              ? 'bg-[#D94F1E] text-white'
+                              : 'bg-[#F7F4EE] text-[#111312] group-hover:bg-[#EDE7DC]'
                           }`}
                         >
                           <ChevronDown
@@ -108,10 +106,10 @@ export function TestimonialsFaq() {
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
+                            transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
                             className="overflow-hidden"
                           >
-                            <p className="pb-5 text-sm sm:text-[15px] text-[#092F25]/76 leading-relaxed">
+                            <p className="pb-6 text-sm sm:text-[15px] text-[#525754] leading-[1.75]">
                               {faq.answer}
                             </p>
                           </motion.div>

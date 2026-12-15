@@ -1,13 +1,30 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, HeartHandshake } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { IMPACT_METRICS, TRUST_INFO } from '../data/trustData';
 import { Magnetic, Tilt3DCard } from './Motion3D';
 import { EDITORIAL_EASE } from './Reveal';
 
+const HERO_DECK = [
+  {
+    src: '/assets/aistudio/image_bb029114.webp',
+    alt: 'Students seated at a Chandana Seva Trust school uniform distribution drive',
+    tag: 'School Uniform Drive · Chikkamagaluru',
+    caption: 'Direct campus handover of fresh uniform bundles alongside educators and parents.',
+  },
+  {
+    src: '/assets/aistudio/image_771bfb11.webp',
+    alt: 'GLPS Hampapura Sweater & Sapling Program',
+    tag: 'Hampapura, Chikkamagaluru · July 2026',
+    caption:
+      'Students dressed in newly distributed warm red sweaters alongside teachers, SDMC representatives, and Chandana Seva Trust members.',
+  },
+];
+
 export function Hero() {
   const [bgImgFailed, setBgImgFailed] = useState(false);
-  const [driveImgFailed, setDriveImgFailed] = useState(false);
+  const [deckIndex, setDeckIndex] = useState(0);
+  const [deckImgFailed, setDeckImgFailed] = useState<Record<number, boolean>>({});
   const heroRef = useRef<HTMLElement | null>(null);
   const prefersReduced = useReducedMotion();
 
@@ -17,11 +34,11 @@ export function Hero() {
   });
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const frameY = useTransform(scrollYProgress, [0, 1], ['0%', '-4%']);
+  const currentSlide = HERO_DECK[deckIndex];
 
   return (
-    <section ref={heroRef} id="home" className="relative bg-[#FAF8F1] border-b border-[#092F25]/10">
-      <div className="relative overflow-hidden bg-[#061E19]">
+    <section ref={heroRef} id="home" className="relative bg-[#F7F4EE] border-b border-[#111312]/10">
+      <div className="relative overflow-hidden bg-obsidian-stage text-[#F7F4EE]">
         {!bgImgFailed && (
           <motion.img
             src={TRUST_INFO.heroBackground}
@@ -30,29 +47,15 @@ export function Hero() {
             referrerPolicy="no-referrer"
             onError={() => setBgImgFailed(true)}
             style={prefersReduced ? undefined : { y: bgY }}
-            className="absolute inset-0 w-full h-[116%] -top-[8%] object-cover object-center opacity-34 scale-[1.03] will-change-transform"
+            className="absolute inset-0 w-full h-[116%] -top-[8%] object-cover object-center opacity-28 scale-[1.03] will-change-transform"
           />
         )}
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#061E19]/96 via-[#092F25]/85 to-[#061E19]/70"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#061E19]/45 via-transparent to-[#061E19]/90"
+          className="absolute inset-0 bg-gradient-to-b from-[#0D0F0E]/82 via-[#111312]/72 to-[#0B0D0C]/95"
         />
 
-        <motion.div
-          aria-hidden="true"
-          animate={
-            prefersReduced
-              ? undefined
-              : { opacity: [0.24, 0.44, 0.24], scale: [1, 1.07, 1] }
-          }
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-24 right-[6%] w-[32rem] h-[32rem] rounded-full bg-[#D6B56D]/16 blur-3xl pointer-events-none"
-        />
         <motion.div
           aria-hidden="true"
           animate={
@@ -60,42 +63,52 @@ export function Hero() {
               ? undefined
               : { opacity: [0.22, 0.42, 0.22], scale: [1, 1.08, 1] }
           }
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-          className="absolute -bottom-24 left-[15%] w-[28rem] h-[28rem] rounded-full bg-[#145B43]/38 blur-3xl pointer-events-none"
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-28 right-[5%] w-[34rem] h-[34rem] rounded-full bg-[#D94F1E]/16 blur-3xl pointer-events-none"
+        />
+        <motion.div
+          aria-hidden="true"
+          animate={
+            prefersReduced
+              ? undefined
+              : { opacity: [0.24, 0.44, 0.24], scale: [1, 1.07, 1] }
+          }
+          transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+          className="absolute -bottom-24 left-[8%] w-[30rem] h-[30rem] rounded-full bg-[#1B4D3E]/38 blur-3xl pointer-events-none"
         />
 
         <div className="relative site-container pt-28 pb-16 sm:pt-34 sm:pb-20 lg:pt-38 lg:pb-24">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
+            className="flex items-center gap-3 mb-5 sm:mb-6"
+          >
+            <span aria-hidden="true" className="w-2.5 h-2.5 rounded-full bg-[#D94F1E] shrink-0" />
+            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.14em] sm:tracking-[0.22em] uppercase text-[#F7F4EE]/82">
+              {TRUST_INFO.kannadaName} · {TRUST_INFO.name}
+            </p>
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.78, delay: 0.06, ease: EDITORIAL_EASE }}
+            className="font-display text-[2.45rem] sm:text-[3.65rem] lg:text-[4.85rem] font-bold text-[#F7F4EE] leading-[0.99] tracking-[-0.035em] max-w-5xl mb-10 sm:mb-14"
+          >
+            Dignity, warmth, and learning for every rural child.
+          </motion.h1>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 min-w-0 text-white">
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
-                className="flex items-center gap-3 mb-5"
-              >
-                <span aria-hidden="true" className="h-[1.5px] w-6 sm:w-8 bg-[#D6B56D] shrink-0" />
-                <p className="text-[11px] sm:text-[13px] font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-[#D6B56D]">
-                  {TRUST_INFO.kannadaName} · {TRUST_INFO.name}
-                </p>
-              </motion.div>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.72, delay: 0.08, ease: EDITORIAL_EASE }}
-                className="font-display text-[2.3rem] sm:text-[3.1rem] lg:text-[3.65rem] font-semibold text-white leading-[1.07] tracking-[-0.02em] mb-5 max-w-2xl"
-              >
-                Dignity, warmth, and learning for every rural child.
-              </motion.h1>
-
+            <div className="lg:col-span-5 min-w-0">
               <motion.p
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.16, ease: EDITORIAL_EASE }}
-                className="text-[15.5px] sm:text-[1.0625rem] text-[#FAF8F1]/84 leading-[1.78] max-w-xl mb-8"
+                transition={{ duration: 0.7, delay: 0.14, ease: EDITORIAL_EASE }}
+                className="text-base sm:text-[1.08rem] text-[#F7F4EE]/82 leading-[1.78] mb-8"
               >
                 Chandana Seva Trust—an initiative led by{' '}
-                <span className="text-white font-semibold underline decoration-[#D6B56D]/65 underline-offset-4">
+                <span className="font-editorial italic text-[1.28rem] text-white font-semibold underline decoration-[#D94F1E] underline-offset-4">
                   {TRUST_INFO.founderName}
                 </span>
                 —partners directly with government primary schools and families across Chikkamagaluru
@@ -105,13 +118,13 @@ export function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.24, ease: EDITORIAL_EASE }}
-                className="flex flex-wrap items-center gap-4"
+                transition={{ duration: 0.65, delay: 0.22, ease: EDITORIAL_EASE }}
+                className="flex flex-wrap items-center gap-3.5"
               >
                 <Magnetic strength={0.18}>
                   <a
                     href="#donate"
-                    className="btn-shimmer group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#D6B56D] hover:bg-[#E4C98A] text-[#061E19] font-bold text-sm sm:text-base shadow-[0_18px_38px_-10px_rgba(214,181,109,0.58)] active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 min-h-[48px]"
+                    className="btn-sheen group inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 rounded-full bg-[#D94F1E] hover:bg-[#B63E14] text-white font-semibold text-sm sm:text-base shadow-[0_18px_38px_-10px_rgba(217,79,30,0.62)] active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 min-h-[48px]"
                   >
                     <span>Contribute via UPI / 80G</span>
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -120,9 +133,9 @@ export function Hero() {
 
                 <a
                   href="#services"
-                  className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-white/25 bg-white/[0.08] hover:bg-white/[0.16] hover:border-[#D6B56D]/55 backdrop-blur-md text-white font-semibold text-sm sm:text-base active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 min-h-[48px]"
+                  className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full border border-white/22 bg-white/[0.06] hover:bg-white/[0.14] hover:border-white/40 backdrop-blur-md text-[#F7F4EE] font-semibold text-sm sm:text-base active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0 min-h-[48px]"
                 >
-                  <HeartHandshake className="w-4 h-4 text-[#D6B56D] transition-transform duration-200 group-hover:scale-110" />
+                  <HeartHandshake className="w-4 h-4 text-[#D94F1E] transition-transform duration-200 group-hover:scale-110" />
                   <span>Explore Our Services</span>
                 </a>
               </motion.div>
@@ -131,80 +144,102 @@ export function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.85, delay: 0.14, ease: EDITORIAL_EASE }}
-              style={prefersReduced ? undefined : { y: frameY }}
-              className="lg:col-span-5 min-w-0"
+              transition={{ duration: 0.85, delay: 0.16, ease: EDITORIAL_EASE }}
+              className="lg:col-span-7 min-w-0"
             >
-              <motion.div
-                animate={prefersReduced ? undefined : { y: [0, -6, 0] }}
-                transition={
-                  prefersReduced
-                    ? undefined
-                    : { duration: 6.5, repeat: Infinity, ease: 'easeInOut' }
-                }
-                className="relative p-2.5 sm:p-3"
-              >
+              <div className="relative p-2 sm:p-3">
                 <div
                   aria-hidden="true"
-                  className="absolute inset-1 rounded-[1.85rem] bg-gradient-to-br from-[#D6B56D]/22 via-white/[0.06] to-[#145B43]/25 backdrop-blur-md border border-white/15 -rotate-1 pointer-events-none"
+                  className="hidden sm:block absolute inset-2 rounded-[2rem] bg-white/[0.04] border border-white/10 rotate-1 pointer-events-none"
                 />
 
-                <Tilt3DCard maxTilt={5.5} glowColor="rgba(214, 181, 109, 0.22)">
-                  <div className="group relative p-2 rounded-[1.6rem] bg-white/[0.09] backdrop-blur-xl border border-white/22 shadow-[0_32px_68px_-20px_rgba(0,0,0,0.75)]">
-                    <div className="relative aspect-[4/3] rounded-[1.15rem] overflow-hidden bg-[#092F25]">
-                      {!driveImgFailed ? (
-                        <img
-                          src="/assets/aistudio/image_bb029114.webp"
-                          alt="Students seated at a Chandana Seva Trust school uniform distribution drive"
-                          referrerPolicy="no-referrer"
-                          onError={() => setDriveImgFailed(true)}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center p-6 text-center text-white font-display">
-                          Chandana Seva Trust · School Outreach
+                <Tilt3DCard maxTilt={5} glowColor="rgba(217, 79, 30, 0.18)">
+                  <div className="relative rounded-[1.75rem] p-2 bg-white/[0.08] backdrop-blur-xl border border-white/18 shadow-[0_36px_80px_-22px_rgba(0,0,0,0.8)]">
+                    <div className="relative aspect-[16/10] sm:aspect-[16/9] rounded-[1.25rem] overflow-hidden bg-[#141816]">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={deckIndex}
+                          initial={{ opacity: 0, scale: 1.03 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+                          className="w-full h-full"
+                        >
+                          {!deckImgFailed[deckIndex] ? (
+                            <img
+                              src={currentSlide.src}
+                              alt={currentSlide.alt}
+                              referrerPolicy="no-referrer"
+                              onError={() =>
+                                setDeckImgFailed((prev) => ({ ...prev, [deckIndex]: true }))
+                              }
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center p-6 text-center text-white font-display">
+                              Chandana Seva Trust · School Outreach
+                            </div>
+                          )}
+                        </motion.div>
+                      </AnimatePresence>
+
+                      <div className="absolute inset-x-0 bottom-0 bg-[#111312]/80 backdrop-blur-md border-t border-white/12 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#D94F1E] font-semibold mb-1">
+                            {currentSlide.tag}
+                          </p>
+                          <p className="text-xs sm:text-sm text-[#F7F4EE]/92 font-medium leading-snug">
+                            {currentSlide.caption}
+                          </p>
                         </div>
-                      )}
-                      <div className="absolute inset-x-0 bottom-0 bg-[#061E19]/78 backdrop-blur-md border-t border-white/15 p-4 sm:p-5">
-                        <p className="text-[11px] uppercase tracking-[0.18em] text-[#D6B56D] font-semibold mb-1">
-                          School Uniform Drive · Chikkamagaluru
-                        </p>
-                        <p className="text-sm text-[#FAF8F1]/95 font-medium leading-snug">
-                          Direct campus handover of fresh uniform bundles alongside educators and
-                          parents.
-                        </p>
+
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {HERO_DECK.map((slide, idx) => (
+                            <button
+                              key={slide.tag}
+                              type="button"
+                              onClick={() => setDeckIndex(idx)}
+                              aria-label={`View ${slide.tag}`}
+                              className={`h-2 rounded-full transition-all duration-300 ${
+                                deckIndex === idx
+                                  ? 'w-7 bg-[#D94F1E]'
+                                  : 'w-2 bg-white/35 hover:bg-white/65'
+                              }`}
+                            />
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
                 </Tilt3DCard>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
         </div>
       </div>
 
-      <div className="bg-[#FAF8F1] py-8 sm:py-10">
+      <div className="bg-[#F7F4EE]">
         <div className="site-container">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#092F25]/10 rounded-2xl overflow-hidden border border-[#092F25]/10 shadow-[0_22px_50px_-24px_rgba(6,30,25,0.2)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[#111312]/12 border-x border-[#111312]/12">
             {IMPACT_METRICS.map((metric, idx) => (
               <motion.div
                 key={metric.label}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.07, ease: EDITORIAL_EASE }}
-                className="group relative bg-white/95 backdrop-blur-sm p-6 sm:p-7 flex flex-col justify-between hover:bg-white transition-colors duration-200"
+                transition={{ duration: 0.5, delay: idx * 0.06, ease: EDITORIAL_EASE }}
+                className="group relative bg-[#F7F4EE] hover:bg-white p-6 sm:p-8 flex flex-col justify-between transition-colors duration-300"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#145B43] via-[#D6B56D] to-[#092F25] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-[#D94F1E] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
                 />
-                <span className="font-display text-3xl sm:text-[2.25rem] font-bold text-[#092F25] tabular-nums tracking-tight leading-none transition-transform duration-300 group-hover:-translate-y-0.5">
+                <span className="font-display text-4xl sm:text-[2.75rem] font-bold text-[#111312] tabular-nums tracking-[-0.03em] leading-none">
                   {metric.value}
                 </span>
-                <div className="mt-3.5">
-                  <span className="block text-sm font-bold text-[#092F25]">{metric.label}</span>
-                  <span className="block text-xs sm:text-[13px] text-[#092F25]/70 mt-1 leading-relaxed">
+                <div className="mt-5">
+                  <span className="block text-sm font-bold text-[#111312]">{metric.label}</span>
+                  <span className="block text-xs sm:text-[13px] text-[#525754] mt-1 leading-relaxed">
                     {metric.detail}
                   </span>
                 </div>
